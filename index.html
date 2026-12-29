@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; worker-src 'none'; object-src 'none'">
+<title>一页幼记 · 幼师减负助手</title>
+<style>:root{color-scheme:light;--ink:#203a32;--muted:#53695f;--green:#22634c;--green-dark:#174a37;--mint:#eaf4ed;--paper:#fffefa;--line:#d7e2d8;--warm:#fbf3da;--danger:#a23230;--shadow:0 8px 32px rgba(34,64,42,.06)}
+*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:#f4f7f2;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.6}button,input,select,textarea{font:inherit}button{cursor:pointer}button[disabled]{opacity:.53;cursor:not-allowed}button,input,select,textarea,a{outline-offset:4px}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #13694d}textarea{resize:vertical;min-height:80px}h1,h2,h3,h4,p{margin-top:0}h1{font-size:1.24rem;margin-bottom:0}h2{font-size:clamp(1.55rem,3vw,2.2rem);margin:.4rem 0;line-height:1.2;letter-spacing:-.045em}h3{font-size:1.16rem;margin:0 0 .3rem}h4{font-size:.98rem;margin:0 0 .15rem}p{margin-bottom:1rem;color:var(--muted)}small,.smallprint{font-size:.82rem;color:var(--muted);font-weight:400}.smallprint{margin-top:.85rem;line-height:1.55}.skip{position:fixed;left:1rem;top:-8rem;padding:.75rem;background:white;z-index:20}.skip:focus{top:1rem}.top{padding:1rem max(1rem,calc((100vw - 1160px)/2));background:var(--paper);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:1rem}.brand{display:flex;gap:.8rem;align-items:center}.brand span:not(.mark){font-size:.8rem;color:var(--muted)}.mark{height:44px;width:44px;display:grid;place-items:center;background:var(--green);color:#fff;border-radius:14px;font-size:1.4rem;font-weight:700;flex:none}.status{display:flex;align-items:center;gap:.5rem;font-size:.84rem;color:var(--muted)}.dot{display:inline-block;background:#2c8058;width:.65rem;height:.65rem;border-radius:50%;flex:none}main{max-width:1160px;margin:auto;padding:1.35rem 1rem 1rem}.hero{background:linear-gradient(110deg,#e4f1e7,#f3f6e7);border:1px solid #cee2d1;border-radius:20px;padding:1rem 1.3rem;display:flex;justify-content:space-between;gap:2rem;align-items:center}.hero p{margin:.5rem 0 0;max-width:40rem}.eyebrow{font-size:.79rem;font-weight:700;color:#25654a;letter-spacing:.09em}.hero-side{min-width:160px;display:flex;flex-direction:column;gap:.3rem;align-items:flex-start}.hero-side strong{font-size:1.5rem}.hero-side>span{color:var(--muted);font-size:.85rem}.hero-side button{margin-top:.5rem}.notice{border-left:4px solid #bd9744;background:var(--warm);color:#513d12;padding:.85rem 1rem;border-radius:8px;margin:1rem 0;line-height:1.55;font-size:.87rem}.notice strong{font-weight:750}.notice details{margin:.3rem 0 0}.notice summary{font-weight:650;cursor:pointer}.notice details p{margin:.35rem 0 0;color:inherit;font-size:.82rem}.notice.demo{background:#e8edf7;color:#2f466c;border-color:#4d6c94}.compact{margin:.6rem 0 1rem}.toast{position:sticky;top:.25rem;z-index:4;padding:.5rem .75rem;background:var(--mint);border-radius:8px;border:1px solid var(--line);font-size:.9rem;margin:.65rem 0;min-height:2.75rem}.toast:empty{display:none}.toast[data-kind="error"]{color:#892927;background:#fdeeed;border-color:#e9b3b0}.tabs{display:flex;gap:.45rem;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:1.1rem 0}.tabs button{border:0;border-bottom:3px solid transparent;background:transparent;padding:.8rem .9rem;color:var(--muted);font-weight:600;border-radius:9px 9px 0 0}.tabs button[aria-selected="true"]{border-color:var(--green);background:var(--mint);color:var(--green-dark)}.columns{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:1rem;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:16px;padding:1.2rem;min-width:0}.panel-header{display:flex;justify-content:space-between;align-items:start;gap:.5rem}.panel-header p{font-size:.86rem;margin-bottom:1rem}.pill{white-space:nowrap;display:inline-block;padding:.2rem .55rem;border-radius:99px;color:#285742;background:#e6f0e7;font-size:.73rem;font-weight:650}.row{display:grid;gap:.8rem;align-items:start}.row.two{grid-template-columns:1fr 1fr}label:not(.check):not(.purpose){display:block;font-size:.91rem;font-weight:650;margin:0 0 .9rem}input:not([type=checkbox]):not([type=radio]),select,textarea{display:block;margin-top:.35rem;width:100%;min-width:0;border:1px solid #b7c8bd;background:#fff;color:var(--ink);border-radius:9px;padding:.62rem .7rem;min-height:43px;font-size:16px;font-weight:400}input[type=checkbox],input[type=radio]{height:20px;width:20px;accent-color:var(--green);flex:none}.req{color:#9a4440}.fact-block{background:#f1f7f0;padding:.9rem;border-radius:10px;border:1px solid #d4e5d3;margin:.1rem 0 1rem}.fact-block label{margin-bottom:.4rem!important}.check{display:flex;align-items:flex-start;gap:.65rem;font-size:.85rem;margin:.8rem 0;line-height:1.5}.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:.85rem 0}.primary,.secondary,.danger{border:1px solid transparent;min-height:44px;padding:.66rem 1rem;border-radius:9px;font-weight:650;font-size:.93rem}.primary{background:var(--green);color:#fff}.primary:hover:not(:disabled){background:var(--green-dark)}.secondary{background:#f5faf5;border-color:#b8cec0;color:#28543d}.secondary:hover:not(:disabled){background:#e7f2e8}.danger{background:#fff5f4;color:#912d29;border-color:#dfb1ad}.danger:hover{background:#ffe9e8}.text-button{background:none;border:0;padding:.15rem .35rem;color:#23476b;text-decoration:underline;min-height:44px}.full-width{width:100%}.record-list{display:grid;gap:.7rem;margin:0 0 1rem;max-height:630px;overflow:auto}.record-card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:.85rem;min-width:0}.record-card h4{overflow-wrap:anywhere}.meta{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;font-size:.76rem;color:var(--muted);margin-bottom:.55rem}.card-facts{font-size:.87rem;white-space:pre-wrap;overflow-wrap:anywhere;max-height:12rem;overflow:auto;margin-bottom:.5rem;color:var(--ink)}.small-actions{display:flex;flex-wrap:wrap;gap:.4rem}.small-actions button{border:1px solid var(--line);background:#fafdf8;border-radius:7px;padding:.4rem .65rem;min-height:40px;font-size:.81rem;color:var(--green-dark)}.small-actions .remove-button{color:var(--danger)}.empty{padding:1.5rem .8rem;background:#f2f6f0;border:1px dashed #bdcdbf;border-radius:10px;color:#5a7160;text-align:center;font-size:.9rem}.options{display:grid;gap:.6rem;margin:1rem 0}.purpose{border:1px solid var(--line);border-radius:10px;padding:.8rem;display:flex;align-items:flex-start;gap:.6rem;background:#f8faf6;cursor:pointer}.purpose:has(input:checked){border-color:#59927a;background:#e9f4e9}.purpose small{display:block}.purpose strong{display:block}.draft{font-size:16px;line-height:1.7;min-height:300px}.tool-item{padding:1rem 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:.75rem}.tool-item p{font-size:.83rem;margin:0}.tool-item button{flex:none}.tool-item:last-child{border:0}.sr-only{position:absolute;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}footer{text-align:center;color:#607266;font-size:.79rem;line-height:1.7;margin:1.6rem 0}.tab-pane[hidden],.notice[hidden],button[hidden],div[hidden],input[hidden]{display:none!important}
+@media(max-width:760px){.top{padding:.55rem .85rem}.mark{width:38px;height:38px;border-radius:11px}.notice{margin:.65rem 0;padding:.65rem .8rem}.notice.demo{padding:.45rem .65rem}.toast{margin:.45rem 0;min-height:0}.hero-text h2{font-size:1.5rem}.hero-text .eyebrow{font-size:.72rem}.status{font-size:.68rem}.hero{padding:.8rem .9rem;gap:.65rem}.hero-side{min-width:115px}.hero-side strong{font-size:1.1rem}.hero-side button{font-size:.8rem;padding:.45rem .65rem}main{padding:.9rem .8rem}.columns{grid-template-columns:1fr}.panel{padding:1rem}.record-list{max-height:500px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.2rem;margin:.6rem 0;scroll-margin-top:2.8rem}.tabs button{font-size:.84rem;padding:.7rem .25rem;min-height:47px}.hero p{font-size:.9rem}.brand span:not(.mark){font-size:.72rem}}
+@media(max-width:420px){.hero{display:block}.hero-side{margin-top:.55rem;flex-wrap:wrap;flex-direction:row;align-items:center;gap:.5rem}.hero-side button{margin:0}.panel{padding:.85rem}.row.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.45rem}.tool-item{align-items:flex-start;flex-direction:column}.status{display:none}.notice{font-size:.83rem}}
+@media print{body{background:#fff;color:#000}body>.top,body>main,body>.skip{display:none!important}#print-area,#print-area[hidden]{display:none!important}body.print-ready #print-area{display:block!important}#print-area pre{font-family:serif;font-size:12pt;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;line-height:1.6}@page{margin:18mm}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">跳到工作台</a>
+<header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">记</span><div><h1>一页幼记</h1><span>离线幼师观察工作台 · v0.1</span></div></div>
+    <div class="status"><span class="dot" aria-hidden="true"></span><span>仅当前会话 · 本地处理</span></div>
+</header>
+<main id="work">
+    <section class="hero">
+        <div class="hero-text"><span class="eyebrow">记一次 · 多处用</span><h2>真实观察，记一次。</h2><p>一次录入，复用成观察记录、周汇总和家园沟通草稿。老师自己复核。</p></div>
+        <div class="hero-side"><strong>本次 <span id="total-count">0</span> 条</strong><span id="record-mode">空白工作会话</span><button type="button" id="load-demo" class="secondary">载入合成演示</button></div>
+    </section>
+    <aside class="notice privacy">
+        <strong>隐私先行</strong>：只用代号和脱敏事实，不填姓名、照片、健康或家庭信息。仅本次会话，刷新会丢失，请手动备份。<details><summary>查看真实使用条件</summary><p>代号不等于匿名。本页无账号、无自动上传、无浏览器长期保存。仅在园所许可及合适的受保护设备上使用，未获许可请只试用合成数据。</p></details>
+    </aside>
+    <aside id="demo-banner" class="notice demo" hidden><strong>合成演示</strong> · 全部虚构，勿输入真实资料或提交演示草稿。<button type="button" id="leave-demo" class="text-button">清空演示，开始空白会话</button></aside>
+    <div id="status" class="toast" role="status" aria-live="polite"></div>
+    <nav class="tabs" role="tablist" aria-label="主要功能">
+        <button type="button" data-tab="observe" aria-controls="observe" aria-selected="true" role="tab" id="tab-observe">① 观察记一次</button>
+        <button type="button" data-tab="reuse" aria-controls="reuse" aria-selected="false" role="tab" id="tab-reuse">② 复用生成</button>
+        <button type="button" data-tab="backup" aria-controls="backup" aria-selected="false" role="tab" id="tab-backup">③ 备份与设置</button>
+    </nav>
+    <section id="observe" class="tab-pane" role="tabpanel" aria-labelledby="tab-observe">
+        <div class="columns">
+            <article class="panel">
+                <div class="panel-header"><div><h3 id="form-title">新建观察</h3><p>先写事实，反思和下次支持可稍后补充。</p></div><span class="pill">手工记录</span></div>
+                <form id="record-form" autocomplete="off">
+                    <div class="row two">
+                        <label for="date">观察日期 <span class="req">*</span><input id="date" type="date" required min="1900-01-01" max="9999-12-31"></label>
+                        <label for="alias">临时代号 <span class="req">*</span><input id="alias" type="text" required maxlength="20" pattern="[A-Za-z0-9_\-]+" placeholder="如 C-03" inputmode="text" autocapitalize="off" spellcheck="false"><small>英文字母/数字/短横线/下划线；不用姓名、拼音。</small></label>
+                    </div>
+                    <label for="category">活动类型 <span class="req">*</span><select id="category" required></select></label>
+                    <label for="context">活动情境（选填）<input id="context" type="text" maxlength="160" placeholder="如：积木区搭桥、图书角整理"></label>
+                    <div class="fact-block">
+                        <label for="facts">客观事实 <span class="req">*</span><textarea id="facts" maxlength="1000" rows="5" required placeholder="孩子做了什么？说了什么？发生的先后顺序。不要写能力判断。"></textarea></label>
+                        <small>例：把两块积木向内移后，再次尝试放横梁。避免使用“聪明”“不合群”等判断。</small>
+                    </div>
+                    <label for="reflection">老师自己的反思（选填）<textarea id="reflection" maxlength="500" rows="3" placeholder="我注意到什么？我的支持方式是否可调整？仅供教师内部。"></textarea></label>
+                    <label for="support">下一步支持（选填）<textarea id="support" maxlength="500" rows="3" placeholder="老师准备做什么？保持为空也可以。"></textarea></label>
+                    <label class="check"><input id="reviewed" type="checkbox" required><span>我已核对事实，并确认不含姓名、照片、健康、家庭身份等可识别资料。<span class="req">*</span></span></label>
+                    <label class="check"><input id="family" type="checkbox"><span>此条记录允许生成家园沟通草稿（默认不勾选，仍需另外复核后再由我自行处理）。</span></label>
+                    <div class="actions"><button id="save-record" type="submit" class="primary">保存到本次会话</button><button id="cancel-edit" type="button" class="secondary" hidden>取消编辑</button></div>
+                </form>
+            </article>
+            <article class="panel">
+                <div class="panel-header"><div><h3>本次观察库</h3><p>仅在本页会话保留，可编辑、删除和复用。</p></div><span id="list-count" class="pill">0 条</span></div>
+                <div class="filter-row"><label for="filter-alias">按代号筛选<input id="filter-alias" maxlength="20" placeholder="留空显示全部" autocomplete="off"></label></div>
+                <div id="record-list" class="record-list"></div>
+                <button id="to-reuse" type="button" class="secondary full-width" disabled>从已记内容生成草稿 →</button>
+            </article>
+        </div>
+    </section>
+    <section id="reuse" class="tab-pane" role="tabpanel" aria-labelledby="tab-reuse" hidden>
+        <div class="columns">
+            <article class="panel">
+                <h3>选择用途</h3><p>同一观察记录，不再重复录入。只复制老师已填写的事实与计划；缺失留空。</p>
+                <div class="options" role="radiogroup" aria-label="草稿用途">
+                    <label class="purpose"><input type="radio" name="purpose" value="observation" checked><span><strong>观察记录</strong><small>单条完整可编辑复核稿</small></span></label>
+                    <label class="purpose"><input type="radio" name="purpose" value="weekly"><span><strong>班级周汇总</strong><small>按活动聚合，不输出代号或原文</small></span></label>
+                    <label class="purpose"><input type="radio" name="purpose" value="family"><span><strong>家园沟通草稿</strong><small>仅一个代号、仅选中允许沟通的记录</small></span></label>
+                </div>
+                <div id="observation-options"><label for="pick-record">选择记录<select id="pick-record"></select></label></div>
+                <div id="family-options" hidden><label for="pick-child">选择代号<select id="pick-child"></select></label><aside class="notice compact">草稿不自动发送，不带内部反思。原文可能包含他人信息，必须由老师检查、删除。</aside></div>
+                <div id="range-options" class="row two" hidden><label for="from-date">从<input id="from-date" type="date"></label><label for="to-date">到<input id="to-date" type="date"></label></div>
+                <button id="generate" type="button" class="primary full-width">生成可编辑草稿</button>
+                <p class="smallprint">不会进行排名、评分、自动诊断或自动补写事实。</p>
+            </article>
+            <article class="panel">
+                <div class="panel-header"><div><h3>复核与导出</h3><p>可自由编辑，编辑内容不会自动回写源观察。</p></div><span class="pill">草稿 · 非正式评价</span></div>
+                <label for="draft" class="sr-only">草稿内容</label><textarea id="draft" class="draft" rows="15" placeholder="请先在左侧选择用途并生成。" disabled></textarea>
+                <label class="check"><input id="draft-reviewed" type="checkbox" disabled><span>我已核对内容、用途与收件人（如适用），确认可以保存；本工具不会发送给他人。</span></label>
+                <div class="actions"><button type="button" id="download-text" class="primary" disabled>下载 TXT</button><button type="button" id="copy-text" class="secondary" disabled>复制草稿</button><button type="button" id="print-text" class="secondary" disabled>打印 / 浏览器另存 PDF</button></div>
+                <p class="smallprint">TXT 是真正可编辑的文本格式；PDF 由浏览器打印功能生成。未提供 DOCX/XLSX。</p>
+            </article>
+        </div>
+    </section>
+    <section id="backup" class="tab-pane" role="tabpanel" aria-labelledby="tab-backup" hidden>
+        <div class="columns">
+            <article class="panel">
+                <h3>保存与恢复</h3>
+                <div class="notice compact"><strong>不会自动保存：</strong>建议每次结束工作前导出 JSON 并确认下载成功。JSON、CSV、TXT 都是明文，使用园所授权的加密设备或安全目录。删除当前会话不会擦除已导出的文件。</div>
+                <div class="tool-item"><div><h4>JSON 工作备份</h4><p>完整记录、模式与表头。可在本工具恢复。最多 500 条/6 MiB。</p></div><button id="export-backup" type="button" class="primary">下载备份</button></div>
+                <div class="tool-item"><div><h4>恢复备份</h4><p>导入后替换当前会话；不合并、不上传，先确认以免覆盖。无效文件不会改变当前数据。</p></div><button id="choose-backup" type="button" class="secondary">选择 JSON 文件</button><input id="import-file" type="file" accept=".json,application/json" hidden></div>
+                <div class="tool-item"><div><h4>CSV 班级内部表</h4><p>包含临时代号及老师填写的原文，供授权内部使用。UTF-8 CSV 可在表格软件打开，不是匿名汇总。</p></div><button id="export-csv" type="button" class="secondary">下载 CSV</button></div>
+                <div class="tool-item"><div><h4>清空本次会话</h4><p>删除当前内存记录和设置，不会删除磁盘备份。</p></div><button id="clear-all" type="button" class="danger">清空全部</button></div>
+            </article>
+            <article class="panel">
+                <h3>园所表头设置</h3><p>将字段名称改成园所常用格式；仅改变观察记录和 CSV 显示，不改变事实与反思的实际含义。恢复备份会恢复对应表头。</p>
+                <form id="mapping-form" autocomplete="off">
+                    <div id="mapping-fields"></div>
+                    <div class="actions"><button type="submit" class="primary">保存表头</button><button type="button" id="reset-mapping" class="secondary">恢复默认表头</button></div>
+                </form>
+            </article>
+        </div>
+    </section>
+    <footer>一页幼记 · MIT 开源 · 本地原型；未经过一线老师正式试用或园所隐私合规评估。<br>仅供形成真实观察笔记与复用文稿，不替代专业判断、法定记录或官方评估。</footer>
+</main>
+<section id="print-area" hidden><pre id="print-text-content"></pre></section>
+<script>/* Copyright (c) 2026 dongxuc456-create — MIT. Pure offline data functions. */
+(function (host) {
+    "use strict";
+    const version = 1;
+    const maxRecords = 500;
+    const maxBackupBytes = 6 * 1024 * 1024;
+    const categories = Object.freeze(["自主游戏", "户外活动", "小组合作", "生活环节", "阅读表达", "艺术探索", "其他"]);
+    const fields = Object.freeze({
+        date: "观察日期",
+        alias: "幼儿代号",
+        category: "活动类型",
+        context: "活动情境",
+        facts: "客观观察",
+        reflection: "教师反思",
+        support: "下一步支持"
+    });
+    const mappingKeys = Object.keys(fields);
+    const keys = ["id", ...mappingKeys, "family", "reviewed"];
+    const limits = {context: 160, facts: 1000, reflection: 500, support: 500};
+    const idPattern = /^[A-Za-z0-9_-]{1,80}$/;
+    const aliasPattern = /^[A-Za-z0-9_-]{1,20}$/;
+    const entries = Object.entries;
+    const exactKeys = (obj, expected) => obj && typeof obj === "object" && !Array.isArray(obj)
+        && Object.keys(obj).length === expected.length
+        && expected.every(key => Object.hasOwn(obj,key));
+    function fail(message) { throw new Error(message); }
+    function clean(value, label, max, required = false, singleLine = false) {
+        if (typeof value !== "string") fail(label + "必须是文字。");
+        const t = value.replace(/\r\n?/g,"\n").trim();
+        if (required && !t) fail("请填写" + label + "。");
+        if (t.length > max) fail(label + "最多 " + max + " 字符。");
+        if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(t)
+            || (singleLine && /[\n\t]/.test(t))) fail(label + "含不允许的控制字符。");
+        return t;
+    }
+    function validDate(input) {
+        if (typeof input !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(input)) return false;
+        const day = new Date(input + "T00:00:00Z");
+        return !Number.isNaN(day.valueOf()) && day.toISOString().slice(0,10) === input
+            && input >= "1900-01-01" && input <= "9999-12-31";
+    }
+    function normalizeRecord(record) {
+        if (!exactKeys(record, keys) || typeof record.id !== "string" || !idPattern.test(record.id))
+            fail("记录格式或编号错误。");
+        if (!validDate(record.date)) fail("观察日期无效。");
+        if (typeof record.alias !== "string" || !aliasPattern.test(record.alias))
+            fail("请使用 1–20 位英文字母、数字、短横线或下划线作为代号，例如 C-03，不要使用姓名或拼音。");
+        if (!categories.includes(record.category)) fail("请选择活动类型。");
+        if (record.reviewed !== true) fail("请确认客观事实已复核且不含可识别信息。");
+        if (typeof record.family !== "boolean") fail("家园沟通授权选项无效。");
+        return {
+            id: record.id, date: record.date, alias: record.alias, category: record.category,
+            context: clean(record.context, fields.context, limits.context),
+            facts: clean(record.facts, fields.facts, limits.facts, true),
+            reflection: clean(record.reflection, fields.reflection, limits.reflection),
+            support: clean(record.support, fields.support, limits.support),
+            family: record.family, reviewed: true
+        };
+    }
+    function normalizeMapping(mapping) {
+        if (!exactKeys(mapping,mappingKeys)) fail("表头字段不完整或存在未知字段。");
+        const output = {};
+        const seen = new Set(["记录编号","可生成家园草稿","教师已复核","数据类型"].map(x => x.normalize("NFKC").toLowerCase()));
+        for (const key of mappingKeys) {
+            const val = clean(mapping[key],"表头",24,true,true);
+            const dedup = val.normalize("NFKC").toLowerCase();
+            if (seen.has(dedup)) fail("表头不能重复（包括系统保留字段）。");
+            seen.add(dedup); output[key] = val;
+        }
+        return output;
+    }
+    function blankState(mode = "teacher") {
+        if (!["teacher","demo"].includes(mode)) fail("数据模式无效。");
+        return {schema_version:version, mode, mapping:{...fields}, records:[]};
+    }
+    function validateBackup(input) {
+        if (!exactKeys(input, ["schema_version","mode","mapping","records"]) || input.schema_version !== version)
+            fail("不支持的备份格式，仅接受本工具第 1 版 JSON 备份。");
+        if (!["teacher","demo"].includes(input.mode) || !Array.isArray(input.records) || input.records.length > maxRecords)
+            fail("数据模式无效或超过 500 条记录上限。");
+        const mapping = normalizeMapping(input.mapping);
+        const records = input.records.map(normalizeRecord);
+        if (new Set(records.map(r=>r.id)).size !== records.length) fail("备份含重复记录编号。");
+        return {schema_version:version,mode:input.mode,mapping,records};
+    }
+    function upsert(state, raw) {
+        const r = normalizeRecord(raw);
+        const index = state.records.findIndex(x=>x.id === r.id);
+        if (index < 0 && state.records.length >= maxRecords) fail("已满 500 条，请先备份后开启新工作记录。");
+        const records = state.records.slice();
+        if (index < 0) records.push(r); else records[index]=r;
+        return {...state,records};
+    }
+    function remove(state,id) {
+        if (!state.records.some(r => r.id === id)) fail("记录不存在。");
+        return {...state,records:state.records.filter(r=>r.id!==id)};
+    }
+    function localDate(day = new Date()) {
+        return [day.getFullYear(), String(day.getMonth()+1).padStart(2,"0"), String(day.getDate()).padStart(2,"0")].join("-");
+    }
+    function currentWeek(now = new Date()) {
+        const monday = new Date(now.getFullYear(),now.getMonth(),now.getDate());
+        monday.setDate(monday.getDate() - (monday.getDay()+6)%7);
+        const sunday = new Date(monday);
+        sunday.setDate(sunday.getDate()+6);
+        return {from:localDate(monday),to:localDate(sunday)};
+    }
+    function checkRange(from,to) {
+        if (!validDate(from) || !validDate(to) || from > to) fail("请选择有效的起止日期。");
+        const days = (new Date(to+"T00:00:00Z") - new Date(from+"T00:00:00Z"))/86400000+1;
+        if (days>31) fail("每次汇总最多 31 天，请缩短日期范围。");
+    }
+    function inRange(records,from,to) {
+        checkRange(from,to);
+        return records.filter(r=>r.reviewed && r.date>=from && r.date<=to)
+            .sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
+    }
+    function demoPrefix(state) {
+        return state.mode === "demo" ? "【合成演示 · 勿用于真实材料】\n\n" : "";
+    }
+    function observationText(state,id) {
+        const record = state.records.find(r=>r.id===id && r.reviewed);
+        if (!record) fail("请选择一条已复核记录。");
+        const labels = state.mapping;
+        const lines = ["幼儿活动观察记录（教师复核稿）"];
+        for (const field of mappingKeys) {
+            lines.push(labels[field]+"：", record[field], "");
+        }
+        lines.push("教师签字：________    复核日期：________");
+        return demoPrefix(state)+lines.join("\n");
+    }
+    function weeklyText(state,from,to) {
+        const rows = inRange(state.records,from,to);
+        if (!rows.length) fail("这个日期范围暂无复核记录。");
+        const counts = new Map(categories.map(c=>[c,0]));
+        for (const r of rows) counts.set(r.category,counts.get(r.category)+1);
+        // Do NOT disclose aliases, free text or per-child counts in the aggregate.
+        const lines = ["班级观察周汇总（教师填写稿）", "日期："+from+" 至 "+to,
+            "本期记录："+rows.length+" 条（仅记录数量，不是幼儿能力或覆盖率）", "", "活动类型分布：",
+            ...Array.from(counts).filter(([,n])=>n>0).map(([name,n])=>"• "+name+"："+n+" 条"),
+            "", "教师已填写反思："+rows.filter(x=>x.reflection).length+" 条；已填写后续支持："+rows.filter(x=>x.support).length+" 条。",
+            "", "本期观察与反思（由教师归纳填写）：", "", "下周调整与支持（由教师填写）：", "",
+            "注：此汇总不包含代号、情境或观察原文，不进行评分、排名、诊断或发展评价。"];
+        return demoPrefix(state)+lines.join("\n");
+    }
+    function familyText(state,alias,from,to) {
+        if (typeof alias !== "string" || !aliasPattern.test(alias)) fail("请选择一个获准生成草稿的代号。");
+        const rows = inRange(state.records,from,to).filter(r=>r.alias===alias && r.family);
+        if (!rows.length) fail("该代号在日期范围内没有勾选家园沟通的记录。");
+        const parts = ["家园沟通草稿（请教师核对收件人及文字）", "您好！与您分享以下由老师记录的活动观察。", ""];
+        for (const r of rows) {
+            parts.push(r.date+"｜"+r.category);
+            if (r.context) parts.push("情境："+r.context);
+            parts.push("老师记录到的事实："+r.facts);
+            if (r.support) parts.push("下一步支持（老师填写）："+r.support);
+            parts.push("");
+        }
+        // Internal reflection and other children's records are deliberately excluded.
+        parts.push("想和您交流的问题（老师可填写）：","", "谢谢您的交流与支持。");
+        return demoPrefix(state)+parts.join("\n");
+    }
+    function csvCell(value) {
+        let s = String(value ?? "");
+        // Spreadsheet formula injection defense: quote everything, prefix formula-like input.
+        // Text CSV contains literal apostrophe in these cells; this is intentional.
+        const lead=s.normalize("NFKC").replace(/^[\s\uFEFF\u200B-\u200F\u202A-\u202E\u2060-\u206F]+/u,"");
+        if (/^[=+\-@]/.test(lead) || /^[\t\r\n]/.test(s)) s = "'"+s;
+        return '"'+s.replace(/"/g,'""')+'"';
+    }
+    function makeCsv(state) {
+        if (!state.records.length) fail("暂无记录可以导出。");
+        const header = ["记录编号",...mappingKeys.map(key=>state.mapping[key]),"可生成家园草稿","教师已复核"];
+        const lines = [header,...state.records.map(r=>[r.id,...mappingKeys.map(key=>r[key]),r.family?"是":"否","是"])];
+        if (state.mode==="demo") {
+            for (const line of lines) line.unshift(line===header?"数据类型":"合成演示");
+        }
+        return "\ufeff"+lines.map(row=>row.map(csvCell).join(",")).join("\r\n")+"\r\n";
+    }
+    function exampleState(now = new Date()) {
+        const state = blankState("demo");
+        const week=currentWeek(now), rows=[
+            {id:"demo-01",date:week.from,alias:"C-01",category:"自主游戏",context:"积木区搭拱门",
+             facts:"孩子先将两块积木并排，尝试放上横梁。横梁滑落后，孩子把两块底座向里移，再放横梁。第二次横梁留在底座上。",
+             reflection:"反思：我刚才差点立即示范，实际孩子有机会自己调整。",
+             support:"提供两种长度的横梁，让孩子继续比较。",family:true,reviewed:true},
+            {id:"demo-02",date:week.from,alias:"C-02",category:"艺术探索",context:"纸条拼贴",
+             facts:"孩子选了三条蓝色纸条，把最长的一条放在画纸中间。",
+             reflection:"",support:"",family:true,reviewed:true},
+            {id:"demo-03",date:week.to,alias:"C-01",category:"小组合作",context:"整理图书角",
+             facts:"孩子把两本书放回架子，然后将散落的一本递给旁边的老师。",
+             reflection:"内部反思：整理环节指示可以更简短。",
+             support:"尝试图标提示并继续观察。",family:false,reviewed:true}
+        ];
+        state.records=rows.map(normalizeRecord);
+        return state;
+    }
+    const api=Object.freeze({version,maxRecords,maxBackupBytes,categories,fields,blankState,normalizeRecord,normalizeMapping,
+        validateBackup,upsert,remove,validDate,localDate,currentWeek,observationText,weeklyText,familyText,makeCsv,csvCell,exampleState});
+    if (typeof module !== "undefined" && module.exports) module.exports=api;
+    else host.NotebookCore=api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+<script>(function(){
+    "use strict";
+    const C=globalThis.NotebookCore;
+    const el=id=>document.getElementById(id);
+    let state=C.blankState(),currentId=null,purpose="observation",hasDraft=false;
+    const form=el("record-form"),draft=el("draft");
+    const notify=(text,kind="ok")=>{const e=el("status");e.textContent=text;e.dataset.kind=kind};
+    const fail=e=>notify(e instanceof Error?e.message:String(e),"error");
+    const guarded=fn=>()=>{try{fn()}catch(e){fail(e)}};
+    const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+    function id(){
+        if(globalThis.crypto && typeof crypto.randomUUID==="function")return "r-"+crypto.randomUUID();
+        return "r-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)+"-"+state.records.length;
+    }
+    function clearDraft(){
+        hasDraft=false;draft.value="";draft.disabled=true;el("print-text-content").textContent="";document.body.classList.remove("print-ready");el("draft-reviewed").checked=false;el("draft-reviewed").disabled=true;updateExportButtons();
+    }
+    function updateExportButtons(){
+        const enabled=hasDraft&&draft.value.trim().length>0&&el("draft-reviewed").checked;
+        for(const k of ["download-text","copy-text","print-text"])el(k).disabled=!enabled;
+    }
+    function switchTab(key,scroll=false){
+        document.querySelectorAll("[data-tab]").forEach(b=>{const is=b.dataset.tab===key;b.setAttribute("aria-selected",String(is));b.tabIndex=is?0:-1});
+        document.querySelectorAll(".tab-pane").forEach(p=>p.hidden=p.id!==key);
+        if(scroll){el("status").textContent="";if(matchMedia("(max-width: 760px)").matches)document.querySelector(".tabs").scrollIntoView({block:"start",behavior:"auto"})}
+    }
+    const tabs=[...document.querySelectorAll("[data-tab]")];
+    tabs.forEach((b,i)=>{
+        b.addEventListener("click",()=>switchTab(b.dataset.tab,true));
+        b.addEventListener("keydown",e=>{
+            let index;
+            if(e.key==="ArrowRight")index=(i+1)%tabs.length;else if(e.key==="ArrowLeft")index=(i+tabs.length-1)%tabs.length;
+            else if(e.key==="Home")index=0;else if(e.key==="End")index=tabs.length-1;else return;
+            e.preventDefault();switchTab(tabs[index].dataset.tab);tabs[index].focus();
+        })
+    });
+    switchTab("observe");
+    function setSelect(select, options, placeholder){
+        const old=select.value;
+        select.replaceChildren();
+        const first=make("option",placeholder);first.value="";select.append(first);
+        options.forEach(([value,label])=>{const op=make("option",label);op.value=value;select.append(op)});
+        if(options.some(([value])=>value===old))select.value=old;
+        else if(options.length===1)select.value=options[0][0];
+        else select.value="";
+    }
+    setSelect(el("category"),C.categories.map(x=>[x,x]),"请选择活动类型");
+    function resetForm(){
+        currentId=null;form.reset();el("date").value=C.localDate();el("category").value="";el("form-title").textContent="新建观察";el("save-record").textContent="保存到本次会话";el("cancel-edit").hidden=true;
+    }
+    function redrawForm(r){
+        currentId=r.id;
+        for(const key of ["date","alias","category","context","facts","reflection","support"])el(key).value=r[key];
+        // An edited record must be reviewed again before saving.
+        el("reviewed").checked=false;el("family").checked=r.family;
+        el("form-title").textContent="编辑观察（请重新复核）";el("save-record").textContent="保存修改";el("cancel-edit").hidden=false;
+        switchTab("observe");el("date").focus();
+    }
+    function renderList(){
+        const text=el("filter-alias").value.trim().toLowerCase();
+        const rows=state.records.filter(r=>r.alias.toLowerCase().includes(text)).slice()
+            .sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+        el("list-count").textContent=rows.length+" / "+state.records.length+" 条";
+        const list=el("record-list");list.replaceChildren();
+        if(!rows.length){list.append(make("p",text?"没有匹配的代号。":"还没有观察记录。先写事实，或载入合成演示。","empty"));return}
+        rows.forEach(r=>{
+            const card=make("div",undefined,"record-card");
+            card.append(make("h4",r.alias+"｜"+r.category));
+            const meta=make("div",undefined,"meta");
+            meta.append(make("span",r.date),make("span",r.family?"可生成家园草稿":"仅内部使用","pill"));
+            card.append(meta);
+            if(r.context)card.append(make("p","情境："+r.context,"smallprint"));
+            card.append(make("p",r.facts,"card-facts"));
+            const buttons=make("div",undefined,"small-actions");
+            const edit=make("button","编辑");edit.type="button";edit.addEventListener("click",()=>redrawForm(r));
+            const reuse=make("button","复用");reuse.type="button";reuse.addEventListener("click",()=>{
+                switchTab("reuse");document.querySelector('input[name=purpose][value=observation]').checked=true;setPurpose("observation");el("pick-record").value=r.id;generateDraft();
+            });
+            const remove=make("button","删除","remove-button");remove.type="button";remove.addEventListener("click",guarded(()=>{
+                if(!confirm("删除这一条当前会话记录？已导出文件不会删除。"))return;
+                state=C.remove(state,r.id);
+                if(currentId===r.id)resetForm();
+                changed();notify("已删除该记录（已导出文件不受影响）。");
+            }));
+            buttons.append(edit,reuse,remove);card.append(buttons);list.append(card);
+        });
+    }
+    function renderChoices(){
+        const rows=state.records.slice().sort((a,b)=>b.date.localeCompare(a.date));
+        setSelect(el("pick-record"),rows.map(r=>[r.id,r.date+"｜"+r.alias+"｜"+r.category]),"请选择已复核记录");
+        const aliases=[...new Set(rows.filter(r=>r.family).map(r=>r.alias))].sort();
+        setSelect(el("pick-child"),aliases.map(a=>[a,a]),"请选择单一代号");
+    }
+    function render(){
+        el("total-count").textContent=String(state.records.length);
+        el("record-mode").textContent=state.mode==="demo"?"全部为合成演示记录":"未自动保存 • 请手动备份";
+        el("demo-banner").hidden=state.mode!=="demo";
+        el("to-reuse").disabled=!state.records.length;
+        el("export-csv").disabled=!state.records.length;
+        renderList();renderChoices();
+    }
+    function changed(){clearDraft();render()}
+    function setupMapping(){
+        el("mapping-fields").replaceChildren();
+        for(const [key,label] of Object.entries(C.fields)){
+            const l=make("label",label);l.htmlFor="map-"+key;
+            const input=make("input");input.id=l.htmlFor;input.type="text";input.required=true;input.maxLength=24;input.value=state.mapping[key];
+            l.append(input);el("mapping-fields").append(l);
+        }
+    }
+    function resetRange(){const week=C.currentWeek();el("from-date").value=week.from;el("to-date").value=week.to}
+    function resetState(newState){
+        state=newState;el("filter-alias").value="";resetForm();resetRange();setupMapping();changed();
+    }
+    form.addEventListener("submit",e=>{
+        e.preventDefault();
+        try{
+            const raw={id:currentId||id()};
+            for(const key of ["date","alias","category","context","facts","reflection","support"])raw[key]=el(key).value.trim();
+            raw.family=el("family").checked;raw.reviewed=el("reviewed").checked;
+            const wasEditing=Boolean(currentId);
+            state=C.upsert(state,raw);
+            resetForm();changed();notify(wasEditing?"已保存修改。":"已保存一条观察；可在右侧复用，请记得备份。");
+        }catch(error){fail(error)}
+    });
+    el("cancel-edit").addEventListener("click",()=>{resetForm();notify("已取消编辑。")});
+    el("filter-alias").addEventListener("input",renderList);
+    el("to-reuse").addEventListener("click",()=>switchTab("reuse"));
+    el("load-demo").addEventListener("click",guarded(()=>{
+        if((state.records.length||currentId||el("facts").value.trim())&&!confirm("载入合成演示将替换当前会话。你已保存必要备份吗？"))return;
+        resetState(C.exampleState());switchTab("observe");notify("已载入 3 条虚构观察。不要将演示材料用于真实记录。");
+    }));
+    function setPurpose(value){
+        purpose=value;
+        el("observation-options").hidden=purpose!=="observation";
+        el("family-options").hidden=purpose!=="family";
+        el("range-options").hidden=purpose==="observation";
+        clearDraft();
+    }
+    document.querySelectorAll('input[name="purpose"]').forEach(input=>input.addEventListener("change",()=>setPurpose(input.value)));
+    for(const k of ["pick-record","pick-child","from-date","to-date"])el(k).addEventListener("change",clearDraft);
+    function generateDraft(){
+        try{
+            const from=el("from-date").value,to=el("to-date").value;
+            if(purpose==="observation")draft.value=C.observationText(state,el("pick-record").value);
+            else if(purpose==="weekly")draft.value=C.weeklyText(state,from,to);
+            else draft.value=C.familyText(state,el("pick-child").value,from,to);
+            hasDraft=true;draft.disabled=false;el("draft-reviewed").disabled=false;el("draft-reviewed").checked=false;updateExportButtons();
+            notify("草稿已生成。请阅读、编辑并勾选复核，之后才能导出或复制。");
+        }catch(error){clearDraft();fail(error)}
+    }
+    el("generate").addEventListener("click",generateDraft);
+    draft.addEventListener("input",()=>{el("draft-reviewed").checked=false;updateExportButtons()});
+    el("draft-reviewed").addEventListener("change",updateExportButtons);
+    function download(text,name,type){
+        const url=URL.createObjectURL(new Blob([text],{type}));
+        const a=document.createElement("a");a.href=url;a.download=name;a.hidden=true;document.body.append(a);a.click();a.remove();
+        // Safari may schedule download asynchronously.
+        setTimeout(()=>URL.revokeObjectURL(url),10000);
+    }
+    function assertDraft(){if(!hasDraft||!draft.value.trim()||!el("draft-reviewed").checked)throw new Error("请先生成并复核草稿。")}
+    function safeDraftText(){
+        assertDraft();
+        // Keep an immutable demo indicator even if the teacher edits the prefix out.
+        return state.mode==="demo"&&!draft.value.startsWith("【合成演示")?"【合成演示 · 勿用于真实材料】\n\n"+draft.value:draft.value;
+    }
+    function filePrefix(){return state.mode==="demo"?"合成演示-":"内部-"}
+    el("download-text").addEventListener("click",guarded(()=>{
+        const text=safeDraftText();
+        const type={observation:"观察记录",weekly:"班级周汇总",family:"家园沟通草稿"}[purpose];
+        download(text,filePrefix()+type+"-"+C.localDate()+".txt","text/plain;charset=utf-8");
+        notify("已发起文本下载，请确认文件保存成功。");
+    }));
+    el("copy-text").addEventListener("click",async()=>{
+        try{
+            const text=safeDraftText();
+            if(navigator.clipboard&&navigator.clipboard.writeText){
+                try{await navigator.clipboard.writeText(text);notify("已复制草稿；粘贴前再核对收件人。");return}catch(_err){}
+            }
+            // Avoid deprecated scripted clipboard commands; select text for manual copying.
+            draft.focus();draft.value=text;draft.select();notify("当前浏览器未授权自动复制，已选中文本，请用系统复制。");
+        }catch(e){fail(e)}
+    });
+    el("print-text").addEventListener("click",guarded(()=>{
+        el("print-text-content").textContent=safeDraftText();document.body.classList.add("print-ready");
+        try{window.print()}finally{document.body.classList.remove("print-ready");el("print-text-content").textContent=""}
+        notify("打印操作已交给浏览器；请确认是否成功保存。");
+    }));
+    function resetWithConfirmation(){
+        if((state.records.length||currentId||el("facts").value.trim())&&!confirm("清空当前会话及表头设置？已导出文件不会被删除。请确认必要备份已保存。"))return;
+        resetState(C.blankState());switchTab("observe");notify("当前会话已清空，已导出文件没有改变。");
+    }
+    el("leave-demo").addEventListener("click",resetWithConfirmation);
+    el("clear-all").addEventListener("click",resetWithConfirmation);
+    el("export-backup").addEventListener("click",guarded(()=>{
+        if(!confirm("备份是明文 JSON，可能仍有可关联的观察内容。是否确认保存到园所授权的安全位置？"))return;
+        const json=JSON.stringify(C.validateBackup(state),null,2);
+        // File size guard avoids creating backups that the application cannot restore.
+        if(new Blob([json]).size>C.maxBackupBytes)throw new Error("备份超过6 MiB，请先减少记录数量。");
+        download(json,filePrefix()+"观察备份-"+C.localDate()+".json","application/json;charset=utf-8");
+        notify("已发起 JSON 备份下载。请检查下载目录；本页仍不会自动保存。");
+    }));
+    el("export-csv").addEventListener("click",guarded(()=>{
+        if(!confirm("CSV 含临时代号与老师填写的原文，是明文内部文件。是否确认仅在园所许可范围内保存？"))return;
+        download(C.makeCsv(state),filePrefix()+"观察明细-"+C.localDate()+".csv","text/csv;charset=utf-8");
+        notify("已发起 CSV 下载（UTF-8 BOM）。只作内部用途。");
+    }));
+    el("choose-backup").addEventListener("click",()=>el("import-file").click());
+    el("import-file").addEventListener("change",async()=>{
+        const input=el("import-file"),file=input.files[0];
+        if(!file)return;
+        try{
+            if(file.size>C.maxBackupBytes)throw new Error("备份太大，最多 6 MiB。");
+            let obj;
+            try{const utf8=new TextDecoder("utf-8",{fatal:true});obj=JSON.parse(utf8.decode(await file.arrayBuffer()).replace(/^\ufeff/,""))}
+            catch(_e){throw new Error("无法读取备份：请选择合法 UTF-8 JSON 文件。")}
+            const imported=C.validateBackup(obj);
+            if(!confirm("将用 "+imported.records.length+" 条"+(imported.mode==="demo"?"合成演示":"工作")+"记录替换当前会话和表头。不上传。是否继续？"))return;
+            resetState(imported);switchTab("observe");notify("已恢复 "+imported.records.length+" 条记录。仍需手动备份。");
+        }catch(e){fail(e)}finally{input.value=""}
+    });
+    el("mapping-form").addEventListener("submit",e=>{
+        e.preventDefault();try{
+            const mapping={};
+            for(const key of Object.keys(C.fields))mapping[key]=el("map-"+key).value;
+            state={...state,mapping:C.normalizeMapping(mapping)};setupMapping();clearDraft();notify("表头设置已更新；以后新建观察草稿和 CSV 使用新表头。");
+        }catch(error){fail(error)}
+    });
+    el("reset-mapping").addEventListener("click",()=>{state={...state,mapping:{...C.fields}};setupMapping();clearDraft();notify("已恢复默认表头。")});
+    // Session-only data; browsers may not show an unload alert on all mobile platforms.
+    // Leave it on when records exist, even after export: only the user can verify a saved download.
+    window.addEventListener("afterprint",()=>{document.body.classList.remove("print-ready");el("print-text-content").textContent=""});
+    window.addEventListener("beforeunload",e=>{if(state.records.length||currentId||el("facts").value.trim()||draft.value.trim()||Object.entries(C.fields).some(([k,v])=>state.mapping[k]!==v)){e.preventDefault();e.returnValue=""}});
+    resetForm();resetRange();setupMapping();render();setPurpose("observation");
+})();
+</script>
+</body>
+</html>

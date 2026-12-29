@@ -1,0 +1,3 @@
+Isolated browser: Chrome/162.0.8222.0 fresh isolated disposable test profile
+PASS: actual local Chrome UI desktop/mobile, no horizontal overflow, create/edit/delete, valid & malformed & declined imports, real TXT/CSV/JSON downloads, review invalidation, print handoff and cleanup, draft scope, custom headings, XSS literal rendering, reload-empty & no storage, 0 HTTP(S)/WS target page requests, 0 uncaught page exceptions.
+No native print dialogs or system clipboard accessed; print call intercepted with actual print CSS. Synthetic data only.

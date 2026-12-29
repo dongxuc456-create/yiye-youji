@@ -1,0 +1,2 @@
+# Test-only; no browser dependencies are shipped or required at runtime.
+playwright==1.62.0

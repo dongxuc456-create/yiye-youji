@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+test-output/
+*.csv
+*.pdf
+*.zip
+*.log
+*.json
+# Fixtures should be synthetic and committed in test code only.
