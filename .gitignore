@@ -8,3 +8,4 @@ test-output/
 *.log
 *.json
 # Fixtures should be synthetic and committed in test code only.
+*.yyjenc

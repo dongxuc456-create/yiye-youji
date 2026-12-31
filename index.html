@@ -11,21 +11,31 @@
 @media(max-width:760px){.top{padding:.55rem .85rem}.mark{width:38px;height:38px;border-radius:11px}.notice{margin:.65rem 0;padding:.65rem .8rem}.notice.demo{padding:.45rem .65rem}.toast{margin:.45rem 0;min-height:0}.hero-text h2{font-size:1.5rem}.hero-text .eyebrow{font-size:.72rem}.status{font-size:.68rem}.hero{padding:.8rem .9rem;gap:.65rem}.hero-side{min-width:115px}.hero-side strong{font-size:1.1rem}.hero-side button{font-size:.8rem;padding:.45rem .65rem}main{padding:.9rem .8rem}.columns{grid-template-columns:1fr}.panel{padding:1rem}.record-list{max-height:500px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.2rem;margin:.6rem 0;scroll-margin-top:2.8rem}.tabs button{font-size:.84rem;padding:.7rem .25rem;min-height:47px}.hero p{font-size:.9rem}.brand span:not(.mark){font-size:.72rem}}
 @media(max-width:420px){.hero{display:block}.hero-side{margin-top:.55rem;flex-wrap:wrap;flex-direction:row;align-items:center;gap:.5rem}.hero-side button{margin:0}.panel{padding:.85rem}.row.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.45rem}.tool-item{align-items:flex-start;flex-direction:column}.status{display:none}.notice{font-size:.83rem}}
 @media print{body{background:#fff;color:#000}body>.top,body>main,body>.skip{display:none!important}#print-area,#print-area[hidden]{display:none!important}body.print-ready #print-area{display:block!important}#print-area pre{font-family:serif;font-size:12pt;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;line-height:1.6}@page{margin:18mm}}
+
+/* Optional retrieval and deliberately explicit internal review selection. */
+.record-filters{border:1px solid #d5e0d9;border-radius:12px;padding:10px 12px;margin:0 0 12px;background:#f4f8f4}
+.record-filters summary{cursor:pointer;color:#215b43;font-size:14px;font-weight:600;margin-bottom:8px}
+.packet-options{margin:12px 0}.packet-options[hidden]{display:none}
+.packet-list{max-height:300px;overflow:auto;border:1px solid #d5e0d9;border-radius:12px;padding:8px;margin-bottom:12px;background:#fbfcf8}
+.packet-list .check{margin:5px 0;padding:8px;border-bottom:1px solid #e0e9df;align-items:flex-start}
+.packet-list .check:last-child{border-bottom:0}.packet-list .check span{white-space:normal;overflow-wrap:anywhere}
+.packet-list .check input{flex:none}.packet-preview{display:block;font-size:12px;color:#52675b;margin-top:3px;line-height:1.45;word-break:break-word}
+.crypto-form{margin:10px 0 16px;padding:12px;background:#f5f7f3;border:1px solid #d5e0d9;border-radius:12px}.crypto-form[hidden]{display:none}.crypto-form input[type=password]{font:inherit;width:100%}.crypto-form .notice{margin-top:0}.crypto-form .actions{flex-wrap:wrap}
 </style>
 </head>
 <body>
 <a class="skip" href="#work">跳到工作台</a>
 <header class="top">
-    <div class="brand"><span class="mark" aria-hidden="true">记</span><div><h1>一页幼记</h1><span>离线幼师观察工作台 · v0.1</span></div></div>
+    <div class="brand"><span class="mark" aria-hidden="true">记</span><div><h1>一页幼记</h1><span>离线幼师观察工作台 · v0.3.3</span></div></div>
     <div class="status"><span class="dot" aria-hidden="true"></span><span>仅当前会话 · 本地处理</span></div>
 </header>
 <main id="work">
     <section class="hero">
-        <div class="hero-text"><span class="eyebrow">记一次 · 多处用</span><h2>真实观察，记一次。</h2><p>一次录入，复用成观察记录、周汇总和家园沟通草稿。老师自己复核。</p></div>
+        <div class="hero-text"><span class="eyebrow">记一次 · 多处用</span><h2>真实观察，记一次。</h2><p>一次录入，复用成观察记录、周汇总、教研回顾和家园沟通草稿。老师自己复核。</p></div>
         <div class="hero-side"><strong>本次 <span id="total-count">0</span> 条</strong><span id="record-mode">空白工作会话</span><button type="button" id="load-demo" class="secondary">载入合成演示</button></div>
     </section>
     <aside class="notice privacy">
-        <strong>隐私先行</strong>：只用代号和脱敏事实，不填姓名、照片、健康或家庭信息。仅本次会话，刷新会丢失，请手动备份。<details><summary>查看真实使用条件</summary><p>代号不等于匿名。本页无账号、无自动上传、无浏览器长期保存。仅在园所许可及合适的受保护设备上使用，未获许可请只试用合成数据。</p></details>
+        <strong>隐私先行</strong>：只用代号和脱敏事实，不填姓名、照片、健康或家庭信息。仅本次会话，刷新会丢失，请手动备份。<details><summary>查看真实使用条件</summary><p>代号不等于匿名。本页无账号、无自动上传、无浏览器长期保存。仅在园所许可及合适的受保护设备上使用，未获许可请只试用合成数据。每个会话只用于一个授权内部记录范围，不同班级宜分别保存备份，勿混用代号。</p></details>
     </aside>
     <aside id="demo-banner" class="notice demo" hidden><strong>合成演示</strong> · 全部虚构，勿输入真实资料或提交演示草稿。<button type="button" id="leave-demo" class="text-button">清空演示，开始空白会话</button></aside>
     <div id="status" class="toast" role="status" aria-live="polite"></div>
@@ -59,6 +69,11 @@
             <article class="panel">
                 <div class="panel-header"><div><h3>本次观察库</h3><p>仅在本页会话保留，可编辑、删除和复用。</p></div><span id="list-count" class="pill">0 条</span></div>
                 <div class="filter-row"><label for="filter-alias">按代号筛选<input id="filter-alias" maxlength="20" placeholder="留空显示全部" autocomplete="off"></label></div>
+                <details class="record-filters"><summary>按日期或活动筛选（可选）</summary>
+                    <div class="row two"><label for="filter-from">起始日期<input id="filter-from" type="date"></label><label for="filter-to">截止日期<input id="filter-to" type="date"></label></div>
+                    <label for="filter-category">活动类型<select id="filter-category"></select></label>
+                    <button id="clear-filters" type="button" class="secondary">清除筛选</button>
+                </details>
                 <div id="record-list" class="record-list"></div>
                 <button id="to-reuse" type="button" class="secondary full-width" disabled>从已记内容生成草稿 →</button>
             </article>
@@ -71,11 +86,18 @@
                 <div class="options" role="radiogroup" aria-label="草稿用途">
                     <label class="purpose"><input type="radio" name="purpose" value="observation" checked><span><strong>观察记录</strong><small>单条完整可编辑复核稿</small></span></label>
                     <label class="purpose"><input type="radio" name="purpose" value="weekly"><span><strong>班级周汇总</strong><small>按活动聚合，不输出代号或原文</small></span></label>
+                    <label class="purpose"><input type="radio" name="purpose" value="packet"><span><strong>教研回顾（仅内部）</strong><small>人工勾选值得复盘的观察，按日期汇编原文</small></span></label>
                     <label class="purpose"><input type="radio" name="purpose" value="family"><span><strong>家园沟通草稿</strong><small>仅一个代号、仅选中允许沟通的记录</small></span></label>
                 </div>
                 <div id="observation-options"><label for="pick-record">选择记录<select id="pick-record"></select></label></div>
                 <div id="family-options" hidden><label for="pick-child">选择代号<select id="pick-child"></select></label><aside class="notice compact">草稿不自动发送，不带内部反思。原文可能包含他人信息，必须由老师检查、删除。</aside></div>
                 <div id="range-options" class="row two" hidden><label for="from-date">从<input id="from-date" type="date"></label><label for="to-date">到<input id="to-date" type="date"></label></div>
+                <section id="packet-options" class="packet-options" hidden aria-label="教研回顾选择">
+                    <label for="packet-category">活动类型（选填）<select id="packet-category"></select></label>
+                    <aside class="notice compact">只选择本次确实需要研讨的已复核观察。无需凑数量、无需补填空项。汇编含代号、原文和内部反思，不是家园稿。</aside>
+                    <div id="packet-count" class="smallprint" role="status" aria-live="polite">已选 0 条</div>
+                    <div id="packet-list" class="packet-list"></div>
+                </section>
                 <button id="generate" type="button" class="primary full-width">生成可编辑草稿</button>
                 <p class="smallprint">不会进行排名、评分、自动诊断或自动补写事实。</p>
             </article>
@@ -92,10 +114,23 @@
         <div class="columns">
             <article class="panel">
                 <h3>保存与恢复</h3>
-                <div class="notice compact"><strong>不会自动保存：</strong>建议每次结束工作前导出 JSON 并确认下载成功。JSON、CSV、TXT 都是明文，使用园所授权的加密设备或安全目录。删除当前会话不会擦除已导出的文件。</div>
-                <div class="tool-item"><div><h4>JSON 工作备份</h4><p>完整记录、模式与表头。可在本工具恢复。最多 500 条/6 MiB。</p></div><button id="export-backup" type="button" class="primary">下载备份</button></div>
-                <div class="tool-item"><div><h4>恢复备份</h4><p>导入后替换当前会话；不合并、不上传，先确认以免覆盖。无效文件不会改变当前数据。</p></div><button id="choose-backup" type="button" class="secondary">选择 JSON 文件</button><input id="import-file" type="file" accept=".json,application/json" hidden></div>
-                <div class="tool-item"><div><h4>CSV 班级内部表</h4><p>包含临时代号及老师填写的原文，供授权内部使用。UTF-8 CSV 可在表格软件打开，不是匿名汇总。</p></div><button id="export-csv" type="button" class="secondary">下载 CSV</button></div>
+                <div class="notice compact"><strong>不会自动保存：</strong>建议每次结束工作前导出备份并确认下载成功。推荐使用独立强口令的加密备份（仍需授权安全目录）。明文 JSON、CSV、TXT 和打印文件不加密。删除当前会话不会擦除已导出的文件。</div>
+                <div class="tool-item"><div><h4>口令加密备份（推荐）</h4><p>浏览器本地加密后下载，口令不保存。忘记口令无法恢复；仍需园所授权的保护位置。</p></div><button id="show-encrypt" type="button" class="primary">生成加密备份</button></div>
+                <div id="crypto-unavailable" class="notice compact" hidden>此浏览器或打开方式不支持加密，不会自动降级为明文。可使用支持本地加密的浏览器；须经园所授权才可选择旧明文格式。</div>
+                <form id="encrypt-form" class="crypto-form" autocomplete="off" hidden>
+                    <p class="notice compact">使用16–128字符独立长口令，建议多个随机词组；长度不保证强度，避免常见短语或重复字符，不要用账号密码。请通过园所允许的安全方式另行保存口令。不能找回。加密不保护已打开的会话、其他明文导出或不安全设备。</p>
+                    <label for="encrypt-pass">独立口令<input type="password" id="encrypt-pass" autocomplete="new-password" minlength="16" maxlength="256" required spellcheck="false"></label>
+                    <label for="encrypt-confirm">再次输入口令<input type="password" id="encrypt-confirm" autocomplete="new-password" minlength="16" maxlength="256" required spellcheck="false"></label>
+                    <div class="actions"><button id="export-encrypted" type="submit" class="primary">加密并下载</button><button id="cancel-encrypt" type="button" class="secondary">取消</button></div>
+                </form>
+                <div class="tool-item"><div><h4>明文 JSON 备份（旧格式）</h4><p>完整记录、模式与表头。未加密，最多500条/6 MiB。仅用于园所批准的安全位置。</p></div><button id="export-backup" type="button" class="secondary">下载明文备份</button></div>
+                <div class="tool-item"><div><h4>恢复或检查备份</h4><p>兼容旧 JSON 和口令加密备份（.yyjenc）。恢复前确认；不合并、不上传。加密文件可先检查，不替换当前记录。</p></div><button id="choose-backup" type="button" class="secondary">选择备份文件</button><input id="import-file" type="file" accept=".json,.yyjenc,application/json" hidden></div>
+                <form id="decrypt-form" class="crypto-form" hidden autocomplete="off">
+                    <p class="notice compact">输入加密备份的原口令。不保存口令，错误或损坏不替换现有记录。</p>
+                    <label for="decrypt-pass">备份口令<input type="password" id="decrypt-pass" autocomplete="off" maxlength="256" required spellcheck="false"></label>
+                    <div class="actions"><button id="verify-encrypted" type="button" class="secondary">检查文件（不恢复）</button><button id="restore-encrypted" type="submit" class="primary">解密并恢复</button><button id="cancel-decrypt" type="button" class="secondary">取消</button></div>
+                </form>
+                <div class="tool-item"><div><h4>CSV 班级内部表</h4><p>包含全部会话记录（不受列表筛选影响）及代号、原文，供授权内部使用。UTF-8 CSV 可在表格软件打开，不是匿名汇总。</p></div><button id="export-csv" type="button" class="secondary">下载 CSV</button></div>
                 <div class="tool-item"><div><h4>清空本次会话</h4><p>删除当前内存记录和设置，不会删除磁盘备份。</p></div><button id="clear-all" type="button" class="danger">清空全部</button></div>
             </article>
             <article class="panel">
@@ -138,6 +173,10 @@
     function fail(message) { throw new Error(message); }
     function clean(value, label, max, required = false, singleLine = false) {
         if (typeof value !== "string") fail(label + "必须是文字。");
+        // UTF-8 export replaces lone UTF-16 surrogates with U+FFFD. Reject malformed
+        // JSON escapes rather than accept records whose downloaded text silently changes.
+        // Unicode-mode regex matches only unpaired surrogates, not valid astral code points.
+        if (/[\uD800-\uDFFF]/u.test(value)) fail(label + "含无效 Unicode 字符，请更正原文。");
         const t = value.replace(/\r\n?/g,"\n").trim();
         if (required && !t) fail("请填写" + label + "。");
         if (t.length > max) fail(label + "最多 " + max + " 字符。");
@@ -227,6 +266,44 @@
         return records.filter(r=>r.reviewed && r.date>=from && r.date<=to)
             .sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
     }
+    // UI filters are derived views; they never modify or persist records.
+    function filteredRecords(state,{alias="",from="",to="",category=""}={}) {
+        if (typeof alias!=="string" || alias.length>20) fail("代号筛选最多 20 字符。");
+        if (from!==""&&!validDate(from)||to!==""&&!validDate(to)||from&&to&&from>to) fail("请选择有效的筛选日期。");
+        if (category!==""&&!categories.includes(category)) fail("活动类型筛选无效。");
+        const needle=alias.trim().toLowerCase();
+        return state.records.filter(r=>r.reviewed&&r.alias.toLowerCase().includes(needle)
+            &&(!from||r.date>=from)&&(!to||r.date<=to)&&(!category||r.category===category))
+            .sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
+    }
+    const maxPacketRecords=20;
+    function packetCandidates(state,from,to,category="") {
+        checkRange(from,to);
+        return filteredRecords(state,{from,to,category});
+    }
+    function reviewPacketText(state,from,to,category,selectedIds) {
+        const candidates=packetCandidates(state,from,to,category);
+        if (!Array.isArray(selectedIds)||!selectedIds.length||selectedIds.length>maxPacketRecords)
+            fail("请选择 1–20 条观察用于内部教研；不必凑数量。");
+        if (selectedIds.some(x=>typeof x!=="string")||new Set(selectedIds).size!==selectedIds.length)
+            fail("选择项无效或重复。");
+        const ids=new Set(selectedIds), rows=candidates.filter(r=>ids.has(r.id));
+        if(rows.length!==ids.size) fail("选择中有不在本日期/活动范围的记录，请重新选择。");
+        const lines=["【内部教研 · 勿作为家园沟通稿】","内部教研回顾（教师复核稿）","日期范围："+from+" 至 "+to,
+            "活动范围："+(category||"全部活动"),"本次人工选择："+rows.length+" 条；不是班级覆盖率、幼儿评估或记录任务指标。",
+            "仅限授权内部使用。以下为老师已写内容；空栏不表示问题，不需补齐。",""];
+        for (const [index,r] of rows.entries()) {
+            lines.push("观察 "+(index+1)+"｜"+r.date+"｜"+r.category,
+                "记录编号："+r.id+"｜临时代号："+r.alias,"",
+                "情境（老师原文）：",r.context,"",
+                "观察事实（老师原文）：",r.facts,"",
+                "反思（老师原文）：",r.reflection,"",
+                "下一步支持（老师原文）：",r.support,"",
+                "────────",""); 
+        }
+        lines.push("教师回看：哪些事实值得继续观察？（可留空）","","后续支持或调整（老师自行填写）：","","仅作内部真实工作复盘；不自动评价、推断或生成事实。");
+        return demoPrefix(state)+lines.join("\n");
+    }
     function demoPrefix(state) {
         return state.mode === "demo" ? "【合成演示 · 勿用于真实材料】\n\n" : "";
     }
@@ -234,7 +311,7 @@
         const record = state.records.find(r=>r.id===id && r.reviewed);
         if (!record) fail("请选择一条已复核记录。");
         const labels = state.mapping;
-        const lines = ["幼儿活动观察记录（教师复核稿）"];
+        const lines = ["幼儿活动观察记录（教师复核稿）","记录编号（内部追溯）：",record.id,""];
         for (const field of mappingKeys) {
             lines.push(labels[field]+"：", record[field], "");
         }
@@ -270,6 +347,16 @@
         // Internal reflection and other children's records are deliberately excluded.
         parts.push("想和您交流的问题（老师可填写）：","", "谢谢您的交流与支持。");
         return demoPrefix(state)+parts.join("\n");
+    }
+    // Filename uniqueness only; the suffix is unrelated to identity or encryption.
+    // Basenames remain generic, with no record ID or child code in the filename.
+    function uniqueExportName(name,sessionTag,sequence) {
+        if(typeof name!=="string"||/[\\/\u0000-\u001f\u007f]/.test(name))fail("导出文件名无效。");
+        const dot=name.lastIndexOf("."),ext=name.slice(dot);
+        if(dot<1||![".txt",".csv",".json",".yyjenc"].includes(ext))fail("导出文件类型无效。");
+        if(typeof sessionTag!=="string"||!(/^[A-Za-z0-9_-]{6,40}$/).test(sessionTag)
+            ||!Number.isSafeInteger(sequence)||sequence<1)fail("导出编号无效。");
+        return name.slice(0,dot)+"-"+sessionTag+"-"+sequence+ext;
     }
     function csvCell(value) {
         let s = String(value ?? "");
@@ -307,17 +394,121 @@
         return state;
     }
     const api=Object.freeze({version,maxRecords,maxBackupBytes,categories,fields,blankState,normalizeRecord,normalizeMapping,
-        validateBackup,upsert,remove,validDate,localDate,currentWeek,observationText,weeklyText,familyText,makeCsv,csvCell,exampleState});
+        validateBackup,upsert,remove,validDate,localDate,currentWeek,observationText,weeklyText,familyText,makeCsv,csvCell,exampleState,filteredRecords,maxPacketRecords,packetCandidates,reviewPacketText,uniqueExportName});
     if (typeof module !== "undefined" && module.exports) module.exports=api;
     else host.NotebookCore=api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
 </script>
+<script>/* Copyright (c) 2026 dongxuc456-create — MIT. Platform Web Crypto authenticated backups. */
+(function(host){
+    "use strict";
+    const C=typeof module!=="undefined"&&module.exports?require("./core.js"):host.NotebookCore;
+    const format="yiye-youji-encrypted-backup", envelopeVersion=1;
+    const kdf="PBKDF2-HMAC-SHA256", cipher="AES-256-GCM", iterations=600000;
+    const maxEnvelopeBytes=Math.ceil((C.maxBackupBytes+16)/3)*4+2048;
+    const keys=["format","version","kdf","iterations","cipher","salt","iv","ciphertext"];
+    const invalidBase64=/[^A-Za-z0-9+/=]/;
+    const encoder=new TextEncoder();
+    // Fixed protocol context; envelope algorithms and iteration count are exact, not attacker-selected.
+    const aad=encoder.encode("yiye-youji-encrypted-backup/v1|PBKDF2-HMAC-SHA256:600000|AES-256-GCM|tag:128");
+    function available(){
+        return Boolean(host.crypto&&host.crypto.subtle&&typeof host.crypto.getRandomValues==="function"&&typeof host.btoa==="function"&&typeof host.atob==="function");
+    }
+    function requireCrypto(){if(!available())throw new Error("此浏览器或文件打开方式不支持本地加密。不会自动降级为明文。")}
+    function b64(bytes){
+        let binary="";
+        for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+        return host.btoa(binary);
+    }
+    function bytesFromB64(value,max,exact){
+        if(typeof value!=="string"||!value||value.length>Math.ceil(max/3)*4||value.length%4!==0||invalidBase64.test(value))throw new Error("加密备份编码或大小无效。");
+        let binary;
+        try{binary=host.atob(value)}catch(_error){throw new Error("加密备份编码无效。")}
+        const bytes=Uint8Array.from(binary,x=>x.charCodeAt(0));
+        if(bytes.length>max||(exact!==undefined&&bytes.length!==exact)||b64(bytes)!==value)throw new Error("加密备份编码或大小无效。");
+        return bytes;
+    }
+    function validPassphrase(value){
+        if(typeof value!=="string"||value.length>256||Array.from(value).length<16||Array.from(value).length>128||!value.trim()||Array.from(value).some(ch=>ch.length===1&&ch.charCodeAt(0)>=0xD800&&ch.charCodeAt(0)<=0xDFFF))
+            throw new Error("请输入16–128个字符的独立长口令（建议随机词组；不要使用账号密码）。");
+        return value; // exact UTF-8 bytes, no normalization or trimming.
+    }
+    function isEncryptedBackup(value){return !!value&&typeof value==="object"&&value.format===format}
+    function validateEnvelope(value){
+        if(!value||typeof value!=="object"||Array.isArray(value)||Object.keys(value).length!==keys.length||!keys.every(x=>Object.hasOwn(value,x))
+            ||value.format!==format||value.version!==envelopeVersion||value.kdf!==kdf||value.iterations!==iterations||value.cipher!==cipher)
+            throw new Error("不支持的加密备份格式或参数。");
+        const salt=bytesFromB64(value.salt,16,16),iv=bytesFromB64(value.iv,12,12);
+        const ciphertext=bytesFromB64(value.ciphertext,C.maxBackupBytes+16);
+        if(ciphertext.length<=16)throw new Error("加密备份内容过短。");
+        return {salt,iv,ciphertext};
+    }
+    async function derive(passphrase,salt,usage){
+        requireCrypto();
+        // Password bytes are cleared after the key import; JS/runtime strings and memory cannot be securely erased.
+        const bytes=encoder.encode(validPassphrase(passphrase));
+        let material;
+        try{material=await host.crypto.subtle.importKey("raw",bytes,"PBKDF2",false,["deriveKey"])}
+        finally{bytes.fill(0)}
+        return host.crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt,iterations},material,{name:"AES-GCM",length:256},false,[usage]);
+    }
+    async function sealBackup(state,passphrase){
+        requireCrypto();
+        validPassphrase(passphrase);
+        const plaintext=encoder.encode(JSON.stringify(C.validateBackup(state)));
+        if(plaintext.length>C.maxBackupBytes){plaintext.fill(0);throw new Error("备份超过6 MiB，请先减少记录数量。")}
+        const salt=host.crypto.getRandomValues(new Uint8Array(16)),iv=host.crypto.getRandomValues(new Uint8Array(12));
+        try{
+            const key=await derive(passphrase,salt,"encrypt");
+            const encrypted=new Uint8Array(await host.crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:aad,tagLength:128},key,plaintext));
+            return {format,version:envelopeVersion,kdf,iterations,cipher,salt:b64(salt),iv:b64(iv),ciphertext:b64(encrypted)};
+        }finally{plaintext.fill(0)}
+    }
+    async function openBackup(envelope,passphrase){
+        requireCrypto();
+        validPassphrase(passphrase);
+        const {salt,iv,ciphertext}=validateEnvelope(envelope);
+        const key=await derive(passphrase,salt,"decrypt");
+        let plaintext;
+        try{plaintext=new Uint8Array(await host.crypto.subtle.decrypt({name:"AES-GCM",iv,additionalData:aad,tagLength:128},key,ciphertext))}
+        catch(_error){throw new Error("口令错误、加密备份已损坏或不兼容；当前记录未改变。")}
+        try{
+            if(plaintext.length>C.maxBackupBytes)throw new Error("备份内容超过限制。");
+            const parsed=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(plaintext));
+            return C.validateBackup(parsed);
+        }catch(_error){throw new Error("解密内容不是有效观察备份；当前记录未改变。")}
+        finally{plaintext.fill(0)}
+    }
+    const api=Object.freeze({available,maxEnvelopeBytes,format,iterations,validPassphrase,isEncryptedBackup,validateEnvelope,sealBackup,openBackup});
+    if(typeof module!=="undefined"&&module.exports)module.exports=api;
+    else host.NotebookEncryptedBackup=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
+</script>
 <script>(function(){
     "use strict";
-    const C=globalThis.NotebookCore;
+    const C=globalThis.NotebookCore,E=globalThis.NotebookEncryptedBackup;
     const el=id=>document.getElementById(id);
     let state=C.blankState(),currentId=null,purpose="observation",hasDraft=false;
+    let revision=0, pendingEncrypted=null, operation=0, backupBusy=false;
+    let downloadSequence=0;
+    const exportSessionTag=(()=>{
+        // Ephemeral filename suffix to prevent repeated export names. Not an identity, not a cryptographic key.
+        if(globalThis.crypto&&typeof crypto.getRandomValues==="function"){
+            try{return Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,"0")).join("")}catch(_error){}
+        }
+        return Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);
+    })();
     const form=el("record-form"),draft=el("draft");
+    const observationFields=["date","alias","category","context","facts","reflection","support"];
+    let formBaseline="";
+    function observationInputSnapshot(){return JSON.stringify([...observationFields.map(k=>el(k).value),el("reviewed").checked,el("family").checked])}
+    function formDirty(){return formBaseline!==""&&observationInputSnapshot()!==formBaseline}
+    function markFormClean(){formBaseline=observationInputSnapshot()}
+    function mappingDirty(){return Object.keys(C.fields).some(k=>el("map-"+k)&&el("map-"+k).value!==state.mapping[k])}
+    function settingsChanged(){return mappingDirty()||Object.entries(C.fields).some(([k,v])=>state.mapping[k]!==v)}
+    function hasUnsavedWork(){return Boolean(formDirty()||settingsChanged()||draft.value.trim()||state.records.length||currentId)}
+    function confirmFormReplacement(){return !formDirty()||confirm("当前观察有未保存的输入。放弃这些输入并打开另一条记录吗？取消可继续编辑。")}
+
     const notify=(text,kind="ok")=>{const e=el("status");e.textContent=text;e.dataset.kind=kind};
     const fail=e=>notify(e instanceof Error?e.message:String(e),"error");
     const guarded=fn=>()=>{try{fn()}catch(e){fail(e)}};
@@ -334,9 +525,17 @@
         for(const k of ["download-text","copy-text","print-text"])el(k).disabled=!enabled;
     }
     function switchTab(key,scroll=false){
+        const priorPanel=document.activeElement?.closest(".tab-pane");
+        const crossed=Boolean(priorPanel&&priorPanel.id!==key);
         document.querySelectorAll("[data-tab]").forEach(b=>{const is=b.dataset.tab===key;b.setAttribute("aria-selected",String(is));b.tabIndex=is?0:-1});
         document.querySelectorAll(".tab-pane").forEach(p=>p.hidden=p.id!==key);
-        if(scroll){el("status").textContent="";if(matchMedia("(max-width: 760px)").matches)document.querySelector(".tabs").scrollIntoView({block:"start",behavior:"auto"})}
+        // App actions can open a new section without clicking the tab. Do not leave keyboard focus in a hidden panel.
+        if(crossed)el("tab-"+key).focus({preventScroll:true});
+        if(scroll)el("status").textContent="";
+        if(scroll||crossed){
+            if(matchMedia("(max-width: 760px)").matches)document.querySelector(".tabs").scrollIntoView({block:"start",behavior:"auto"});
+            else if(crossed)el("tab-"+key).scrollIntoView({block:"nearest",behavior:"auto"});
+        }
     }
     const tabs=[...document.querySelectorAll("[data-tab]")];
     tabs.forEach((b,i)=>{
@@ -359,24 +558,27 @@
         else select.value="";
     }
     setSelect(el("category"),C.categories.map(x=>[x,x]),"请选择活动类型");
+    for(const k of ["filter-category","packet-category"])setSelect(el(k),C.categories.map(x=>[x,x]),"全部活动");
     function resetForm(){
-        currentId=null;form.reset();el("date").value=C.localDate();el("category").value="";el("form-title").textContent="新建观察";el("save-record").textContent="保存到本次会话";el("cancel-edit").hidden=true;
+        currentId=null;form.reset();el("date").value=C.localDate();el("category").value="";el("form-title").textContent="新建观察";el("save-record").textContent="保存到本次会话";el("cancel-edit").hidden=true;markFormClean();
     }
     function redrawForm(r){
+        if(!confirmFormReplacement())return;
         currentId=r.id;
         for(const key of ["date","alias","category","context","facts","reflection","support"])el(key).value=r[key];
         // An edited record must be reviewed again before saving.
         el("reviewed").checked=false;el("family").checked=r.family;
-        el("form-title").textContent="编辑观察（请重新复核）";el("save-record").textContent="保存修改";el("cancel-edit").hidden=false;
+        el("form-title").textContent="编辑观察（请重新复核）";el("save-record").textContent="保存修改";el("cancel-edit").hidden=false;markFormClean();
         switchTab("observe");el("date").focus();
     }
     function renderList(){
-        const text=el("filter-alias").value.trim().toLowerCase();
-        const rows=state.records.filter(r=>r.alias.toLowerCase().includes(text)).slice()
-            .sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
-        el("list-count").textContent=rows.length+" / "+state.records.length+" 条";
+        const filters={alias:el("filter-alias").value,from:el("filter-from").value,to:el("filter-to").value,category:el("filter-category").value};
         const list=el("record-list");list.replaceChildren();
-        if(!rows.length){list.append(make("p",text?"没有匹配的代号。":"还没有观察记录。先写事实，或载入合成演示。","empty"));return}
+        let rows;
+        try{rows=C.filteredRecords(state,filters).reverse()}
+        catch(error){el("list-count").textContent="筛选无效";list.append(make("p",error.message,"empty"));return}
+        el("list-count").textContent=rows.length+" / "+state.records.length+" 条";
+        if(!rows.length){list.append(make("p",state.records.length?"当前筛选没有匹配记录。请调整或清除筛选。":"还没有观察记录。先写事实，或载入合成演示。","empty"));return}
         rows.forEach(r=>{
             const card=make("div",undefined,"record-card");
             card.append(make("h4",r.alias+"｜"+r.category));
@@ -386,11 +588,12 @@
             if(r.context)card.append(make("p","情境："+r.context,"smallprint"));
             card.append(make("p",r.facts,"card-facts"));
             const buttons=make("div",undefined,"small-actions");
-            const edit=make("button","编辑");edit.type="button";edit.addEventListener("click",()=>redrawForm(r));
-            const reuse=make("button","复用");reuse.type="button";reuse.addEventListener("click",()=>{
+            const cardLabel=r.date+" "+r.alias+" "+r.category;
+            const edit=make("button","编辑");edit.type="button";edit.setAttribute("aria-label","编辑 "+cardLabel);edit.addEventListener("click",()=>redrawForm(r));
+            const reuse=make("button","复用");reuse.type="button";reuse.setAttribute("aria-label","复用 "+cardLabel);reuse.addEventListener("click",()=>{
                 switchTab("reuse");document.querySelector('input[name=purpose][value=observation]').checked=true;setPurpose("observation");el("pick-record").value=r.id;generateDraft();
             });
-            const remove=make("button","删除","remove-button");remove.type="button";remove.addEventListener("click",guarded(()=>{
+            const remove=make("button","删除","remove-button");remove.type="button";remove.setAttribute("aria-label","删除 "+cardLabel);remove.addEventListener("click",guarded(()=>{
                 if(!confirm("删除这一条当前会话记录？已导出文件不会删除。"))return;
                 state=C.remove(state,r.id);
                 if(currentId===r.id)resetForm();
@@ -405,15 +608,39 @@
         const aliases=[...new Set(rows.filter(r=>r.family).map(r=>r.alias))].sort();
         setSelect(el("pick-child"),aliases.map(a=>[a,a]),"请选择单一代号");
     }
+    function packetChecked(){return [...el("packet-list").querySelectorAll("input[type=checkbox]:checked")].map(x=>x.value)}
+    function renderPacket(){
+        const list=el("packet-list");list.replaceChildren();el("packet-count").textContent="已选 0 条";
+        if(purpose!=="packet")return;
+        let rows;
+        try{rows=C.packetCandidates(state,el("from-date").value,el("to-date").value,el("packet-category").value)}
+        catch(error){list.append(make("p",error.message,"empty"));return}
+        if(!rows.length){list.append(make("p","日期/活动范围无已复核记录。无需新增记录凑数。","empty"));return}
+        rows.forEach(r=>{
+            const label=make("label",undefined,"check"),input=make("input"),span=make("span");
+            input.type="checkbox";input.value=r.id;
+            span.append(make("strong",r.date+"｜"+r.alias+"｜"+r.category));
+            span.append(make("small",r.facts.length>80?r.facts.slice(0,80)+"…":r.facts,"packet-preview"));
+            input.addEventListener("change",()=>{
+                let ids=packetChecked();
+                if(ids.length>C.maxPacketRecords){input.checked=false;ids=packetChecked();notify("一次最多 20 条，请仅选择本次需要复盘的记录。","error")}
+                el("packet-count").textContent="已选 "+ids.length+" / "+rows.length+" 条（非指标）";
+                clearDraft();
+            });
+            label.append(input,span);list.append(label);
+        });
+        el("packet-count").textContent="已选 0 / "+rows.length+" 条（非指标）";
+    }
+    function clearListFilters(){for(const k of ["filter-alias","filter-from","filter-to","filter-category"])el(k).value=""}
     function render(){
         el("total-count").textContent=String(state.records.length);
         el("record-mode").textContent=state.mode==="demo"?"全部为合成演示记录":"未自动保存 • 请手动备份";
         el("demo-banner").hidden=state.mode!=="demo";
         el("to-reuse").disabled=!state.records.length;
         el("export-csv").disabled=!state.records.length;
-        renderList();renderChoices();
+        renderList();renderChoices();renderPacket();
     }
-    function changed(){clearDraft();render()}
+    function changed(){revision++;clearDraft();render()}
     function setupMapping(){
         el("mapping-fields").replaceChildren();
         for(const [key,label] of Object.entries(C.fields)){
@@ -424,7 +651,7 @@
     }
     function resetRange(){const week=C.currentWeek();el("from-date").value=week.from;el("to-date").value=week.to}
     function resetState(newState){
-        state=newState;el("filter-alias").value="";resetForm();resetRange();setupMapping();changed();
+        operation++;clearEncryptedForms();state=newState;clearListFilters();el("packet-category").value="";resetForm();resetRange();setupMapping();changed();
     }
     form.addEventListener("submit",e=>{
         e.preventDefault();
@@ -437,27 +664,32 @@
             resetForm();changed();notify(wasEditing?"已保存修改。":"已保存一条观察；可在右侧复用，请记得备份。");
         }catch(error){fail(error)}
     });
-    el("cancel-edit").addEventListener("click",()=>{resetForm();notify("已取消编辑。")});
+    el("cancel-edit").addEventListener("click",()=>{if(formDirty()&&!confirm("放弃当前未保存的观察输入？取消可继续编辑。"))return;resetForm();notify("已取消编辑。")});
     el("filter-alias").addEventListener("input",renderList);
+    for(const k of ["filter-from","filter-to","filter-category"])el(k).addEventListener("change",renderList);
+    el("clear-filters").addEventListener("click",()=>{clearListFilters();renderList()});
     el("to-reuse").addEventListener("click",()=>switchTab("reuse"));
     el("load-demo").addEventListener("click",guarded(()=>{
-        if((state.records.length||currentId||el("facts").value.trim())&&!confirm("载入合成演示将替换当前会话。你已保存必要备份吗？"))return;
+        if(hasUnsavedWork()&&!confirm("载入合成演示将替换当前会话、未保存输入及表头。你已保存必要备份吗？取消可保留当前工作。"))return;
         resetState(C.exampleState());switchTab("observe");notify("已载入 3 条虚构观察。不要将演示材料用于真实记录。");
     }));
     function setPurpose(value){
         purpose=value;
         el("observation-options").hidden=purpose!=="observation";
         el("family-options").hidden=purpose!=="family";
+        el("packet-options").hidden=purpose!=="packet";
         el("range-options").hidden=purpose==="observation";
-        clearDraft();
+        clearDraft();renderPacket();
     }
     document.querySelectorAll('input[name="purpose"]').forEach(input=>input.addEventListener("change",()=>setPurpose(input.value)));
-    for(const k of ["pick-record","pick-child","from-date","to-date"])el(k).addEventListener("change",clearDraft);
+    for(const k of ["pick-record","pick-child"])el(k).addEventListener("change",clearDraft);
+    for(const k of ["from-date","to-date","packet-category"])el(k).addEventListener("change",()=>{clearDraft();renderPacket()});
     function generateDraft(){
         try{
             const from=el("from-date").value,to=el("to-date").value;
             if(purpose==="observation")draft.value=C.observationText(state,el("pick-record").value);
             else if(purpose==="weekly")draft.value=C.weeklyText(state,from,to);
+            else if(purpose==="packet")draft.value=C.reviewPacketText(state,from,to,el("packet-category").value,packetChecked());
             else draft.value=C.familyText(state,el("pick-child").value,from,to);
             hasDraft=true;draft.disabled=false;el("draft-reviewed").disabled=false;el("draft-reviewed").checked=false;updateExportButtons();
             notify("草稿已生成。请阅读、编辑并勾选复核，之后才能导出或复制。");
@@ -467,8 +699,9 @@
     draft.addEventListener("input",()=>{el("draft-reviewed").checked=false;updateExportButtons()});
     el("draft-reviewed").addEventListener("change",updateExportButtons);
     function download(text,name,type){
+        const uniqueName=C.uniqueExportName(name,exportSessionTag,++downloadSequence);
         const url=URL.createObjectURL(new Blob([text],{type}));
-        const a=document.createElement("a");a.href=url;a.download=name;a.hidden=true;document.body.append(a);a.click();a.remove();
+        const a=document.createElement("a");a.href=url;a.download=uniqueName;a.hidden=true;document.body.append(a);a.click();a.remove();
         // Safari may schedule download asynchronously.
         setTimeout(()=>URL.revokeObjectURL(url),10000);
     }
@@ -476,12 +709,16 @@
     function safeDraftText(){
         assertDraft();
         // Keep an immutable demo indicator even if the teacher edits the prefix out.
-        return state.mode==="demo"&&!draft.value.startsWith("【合成演示")?"【合成演示 · 勿用于真实材料】\n\n"+draft.value:draft.value;
+        let text=draft.value;
+        const marker="【内部教研 · 勿作为家园沟通稿】";
+        if(purpose==="packet"&&!text.includes(marker))text=marker+"\n\n"+text;
+        if(state.mode==="demo"&&!text.startsWith("【合成演示"))text="【合成演示 · 勿用于真实材料】\n\n"+text;
+        return text;
     }
     function filePrefix(){return state.mode==="demo"?"合成演示-":"内部-"}
     el("download-text").addEventListener("click",guarded(()=>{
         const text=safeDraftText();
-        const type={observation:"观察记录",weekly:"班级周汇总",family:"家园沟通草稿"}[purpose];
+        const type={observation:"观察记录",weekly:"班级周汇总",packet:"内部教研回顾",family:"家园沟通草稿"}[purpose];
         download(text,filePrefix()+type+"-"+C.localDate()+".txt","text/plain;charset=utf-8");
         notify("已发起文本下载，请确认文件保存成功。");
     }));
@@ -501,7 +738,7 @@
         notify("打印操作已交给浏览器；请确认是否成功保存。");
     }));
     function resetWithConfirmation(){
-        if((state.records.length||currentId||el("facts").value.trim())&&!confirm("清空当前会话及表头设置？已导出文件不会被删除。请确认必要备份已保存。"))return;
+        if(hasUnsavedWork()&&!confirm("清空当前会话、未保存输入及表头设置？已导出文件不会被删除。请确认必要备份已保存。"))return;
         resetState(C.blankState());switchTab("observe");notify("当前会话已清空，已导出文件没有改变。");
     }
     el("leave-demo").addEventListener("click",resetWithConfirmation);
@@ -519,32 +756,103 @@
         download(C.makeCsv(state),filePrefix()+"观察明细-"+C.localDate()+".csv","text/csv;charset=utf-8");
         notify("已发起 CSV 下载（UTF-8 BOM）。只作内部用途。");
     }));
-    el("choose-backup").addEventListener("click",()=>el("import-file").click());
+    function setBusy(busy){
+        backupBusy=busy;
+        for(const k of ["export-encrypted","show-encrypt","choose-backup","verify-encrypted","restore-encrypted"])el(k).disabled=busy||((k==="show-encrypt"||k==="export-encrypted")&&!E.available());
+    }
+    function clearEncrypt(){el("encrypt-pass").value="";el("encrypt-confirm").value="";el("encrypt-form").hidden=true}
+    function clearDecrypt(){pendingEncrypted=null;el("decrypt-pass").value="";el("decrypt-form").hidden=true}
+    function clearEncryptedForms(){clearEncrypt();clearDecrypt()}
+    el("crypto-unavailable").hidden=E.available();
+    setBusy(false);
+    el("show-encrypt").addEventListener("click",guarded(()=>{
+        if(!E.available())throw new Error("本地加密不可用；不会自动降级为明文。");
+        clearDecrypt();el("encrypt-form").hidden=false;el("encrypt-pass").focus();
+    }));
+    el("cancel-encrypt").addEventListener("click",()=>{operation++;clearEncrypt();notify("已取消加密备份。")});
+    el("cancel-decrypt").addEventListener("click",()=>{operation++;clearDecrypt();notify("已取消加密文件检查/恢复，当前记录不变。")});
+    el("encrypt-form").addEventListener("submit",async e=>{
+        e.preventDefault();if(backupBusy)return;
+        let passphrase=el("encrypt-pass").value,matching=el("encrypt-confirm").value;
+        // Clear immediately, including errors; JavaScript cannot guarantee secure memory erasure.
+        el("encrypt-pass").value="";el("encrypt-confirm").value="";
+        const ticket=++operation,startRevision=revision;
+        try{
+            const snapshot=C.validateBackup(state);
+            E.validPassphrase(passphrase);
+            if(passphrase!==matching)throw new Error("两次口令不一致，请重新输入。");
+            matching="";
+            setBusy(true);notify("正在本地加密；不上传。");
+            const encrypted=await E.sealBackup(snapshot,passphrase);
+            if(ticket!==operation)return;
+            if(startRevision!==revision)throw new Error("加密期间记录或设置已改变。请重新备份；不会下载过期记录。");
+            const json=JSON.stringify(encrypted);
+            if(new Blob([json]).size>E.maxEnvelopeBytes)throw new Error("加密备份超过文件大小限制。");
+            // Generic filename, no mode/date/code or record count disclosed in the encrypted filename.
+            download(json,"一页幼记-加密备份.yyjenc","application/octet-stream");
+            clearEncrypt();notify("已发起加密文件下载。请确认保存成功；建议用“检查文件（不恢复）”验证可解密。忘记口令无法找回。");
+        }catch(error){if(ticket===operation)fail(error)}
+        finally{passphrase="";matching="";setBusy(false)}
+    });
+    function confirmRestore(imported){
+        if(!confirm("将用 "+imported.records.length+" 条"+(imported.mode==="demo"?"合成演示":"工作")+"记录替换当前会话、未保存输入和表头。不上传。是否继续？"))return false;
+        resetState(imported);switchTab("observe");notify("已恢复 "+imported.records.length+" 条记录。仍需手动备份。");return true;
+    }
+    el("choose-backup").addEventListener("click",()=>{if(!backupBusy)el("import-file").click()});
     el("import-file").addEventListener("change",async()=>{
         const input=el("import-file"),file=input.files[0];
-        if(!file)return;
+        if(!file||backupBusy){input.value="";return}
+        const ticket=++operation,startRevision=revision;
+        clearEncryptedForms();
         try{
-            if(file.size>C.maxBackupBytes)throw new Error("备份太大，最多 6 MiB。");
+            if(file.size>E.maxEnvelopeBytes)throw new Error("备份文件太大。");
+            setBusy(true);
             let obj;
             try{const utf8=new TextDecoder("utf-8",{fatal:true});obj=JSON.parse(utf8.decode(await file.arrayBuffer()).replace(/^\ufeff/,""))}
-            catch(_e){throw new Error("无法读取备份：请选择合法 UTF-8 JSON 文件。")}
-            const imported=C.validateBackup(obj);
-            if(!confirm("将用 "+imported.records.length+" 条"+(imported.mode==="demo"?"合成演示":"工作")+"记录替换当前会话和表头。不上传。是否继续？"))return;
-            resetState(imported);switchTab("observe");notify("已恢复 "+imported.records.length+" 条记录。仍需手动备份。");
-        }catch(e){fail(e)}finally{input.value=""}
+            catch(_e){throw new Error("无法读取备份：请选择合法 UTF-8 备份文件。")}
+            if(ticket!==operation)return;
+            if(startRevision!==revision)throw new Error("读取文件期间当前记录已改变。请先确认备份再重试。");
+            if(E.isEncryptedBackup(obj)){
+                if(!E.available())throw new Error("此浏览器不支持本地解密；当前记录不变。");
+                E.validateEnvelope(obj);
+                pendingEncrypted=obj;el("decrypt-form").hidden=false;el("decrypt-pass").focus();
+                notify("已读取加密文件。请输入原口令，可先检查文件而不恢复。");return;
+            }
+            if(file.size>C.maxBackupBytes)throw new Error("明文备份太大，最多 6 MiB。");
+            confirmRestore(C.validateBackup(obj));
+        }catch(e){if(ticket===operation)fail(e)}finally{input.value="";setBusy(false)}
     });
+    async function decryptAction(restore){
+        if(backupBusy||!pendingEncrypted)return;
+        const target=pendingEncrypted,ticket=++operation,startRevision=revision;
+        let passphrase=el("decrypt-pass").value;
+        el("decrypt-pass").value="";
+        try{
+            E.validPassphrase(passphrase);setBusy(true);notify("正在本地解密校验，不上传。");
+            const imported=await E.openBackup(target,passphrase);
+            if(ticket!==operation||pendingEncrypted!==target)return;
+            if(startRevision!==revision)throw new Error("解密期间记录或设置已改变，请重新检查或恢复。");
+            if(restore){
+                if(confirmRestore(imported))return;
+                notify("已取消恢复，当前记录不变。");
+            }else notify("加密备份验证通过："+imported.records.length+" 条记录；当前会话未替换。请妥善保管原口令。");
+        }catch(error){if(ticket===operation)fail(error)}
+        finally{passphrase="";setBusy(false)}
+    }
+    el("verify-encrypted").addEventListener("click",()=>decryptAction(false));
+    el("decrypt-form").addEventListener("submit",e=>{e.preventDefault();decryptAction(true)});
     el("mapping-form").addEventListener("submit",e=>{
         e.preventDefault();try{
             const mapping={};
             for(const key of Object.keys(C.fields))mapping[key]=el("map-"+key).value;
-            state={...state,mapping:C.normalizeMapping(mapping)};setupMapping();clearDraft();notify("表头设置已更新；以后新建观察草稿和 CSV 使用新表头。");
+            state={...state,mapping:C.normalizeMapping(mapping)};revision++;setupMapping();clearDraft();notify("表头设置已更新；以后新建观察草稿和 CSV 使用新表头。");
         }catch(error){fail(error)}
     });
-    el("reset-mapping").addEventListener("click",()=>{state={...state,mapping:{...C.fields}};setupMapping();clearDraft();notify("已恢复默认表头。")});
+    el("reset-mapping").addEventListener("click",()=>{state={...state,mapping:{...C.fields}};revision++;setupMapping();clearDraft();notify("已恢复默认表头。")});
     // Session-only data; browsers may not show an unload alert on all mobile platforms.
     // Leave it on when records exist, even after export: only the user can verify a saved download.
     window.addEventListener("afterprint",()=>{document.body.classList.remove("print-ready");el("print-text-content").textContent=""});
-    window.addEventListener("beforeunload",e=>{if(state.records.length||currentId||el("facts").value.trim()||draft.value.trim()||Object.entries(C.fields).some(([k,v])=>state.mapping[k]!==v)){e.preventDefault();e.returnValue=""}});
+    window.addEventListener("beforeunload",e=>{if(hasUnsavedWork()){e.preventDefault();e.returnValue=""}});
     resetForm();resetRange();setupMapping();render();setPurpose("observation");
 })();
 </script>

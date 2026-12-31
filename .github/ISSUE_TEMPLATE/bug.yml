@@ -1,0 +1,36 @@
+name: 问题报告 / Bug report
+description: 使用完全虚构的最小复现报告实际问题
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        公共 issue：严禁填写真实姓名、联系方式、儿童资料、园所信息、实际备份、截图或凭据。请使用合成演示或纯虚构文本。
+        Public issue: use synthetic data only. No child data, real backups, identifying screenshots, or credentials.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认 / Privacy
+      options:
+        - label: 本报告仅含合成材料，不含个人信息或真实课堂记录。
+          required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 应用版本、系统和浏览器版本 / Version, OS and browser
+      placeholder: "0.1.0 / Windows 11 / Chrome"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 合成复现步骤 / Synthetic reproduction
+      description: 不上传真实记录或备份。使用内置演示，或输入纯虚构文字。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期与实际结果 / Expected and actual result
+    validations:
+      required: true

@@ -5,7 +5,7 @@
 
 ## 版本发布
 1. 在独立分支复现真实问题；用合成数据写失败测试，再修复。
-2. 修改 src/ 后执行构建、`python scripts/build.py --check`、`node --test tests/core.test.cjs`，再进行隔离浏览器测试。
+2. 修改 src/ 后执行构建、`python scripts/build.py --check`、`node --test tests/core.test.cjs tests/encrypted-backup.test.cjs`，再进行隔离浏览器测试。
 3. 审查隐私边界、打印/导出、恢复与删除、草稿范围和移动端回归。确认待发布树只包含公开代码、文档、合成演示及去标识测试结果，不包含用户文件或凭据。
 4. 如加入联网、账号、持久储存或新的数据类型，先单独完成威胁建模和隐私审查；切忌悄然改变本地运行承诺。依赖更新需核对真实来源和安全公告。
 5. CI 结果必须来自真实执行；更新 CHANGELOG 和 VALIDATION，明确未验证平台和场景。变更以实际版本发布，不提前宣称通过，不承诺不存在的维护时限或功能。

@@ -11,7 +11,7 @@ Use the public issue forms for synthetic-only reports. See [MAINTAINERS.md](MAIN
 ```bash
 python scripts/build.py
 python scripts/build.py --check
-node --test tests/core.test.cjs
+node --test tests/core.test.cjs tests/encrypted-backup.test.cjs
 python -m pip install -r requirements-dev.txt
 python -m playwright install chromium
 python tests/browser_test.py

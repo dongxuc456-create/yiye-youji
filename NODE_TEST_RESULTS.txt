@@ -1,118 +1,43 @@
-TAP version 13
-# Subtest: blank state contains zero child records and no persistent store
-ok 1 - blank state contains zero child records and no persistent store
-  ---
-  duration_ms: 2.4518
-  type: 'test'
-  ...
-# Subtest: synthetic dataset is consistently marked demo
-ok 2 - synthetic dataset is consistently marked demo
-  ---
-  duration_ms: 13.2215
-  type: 'test'
-  ...
-# Subtest: date validation handles leap years and impossible calendar date
-ok 3 - date validation handles leap years and impossible calendar date
-  ---
-  duration_ms: 0.1722
-  type: 'test'
-  ...
-# Subtest: week spans actual calendar boundaries
-ok 4 - week spans actual calendar boundaries
-  ---
-  duration_ms: 0.2766
-  type: 'test'
-  ...
-# Subtest: facts mandatory and teacher review needed
-ok 5 - facts mandatory and teacher review needed
-  ---
-  duration_ms: 0.6842
-  type: 'test'
-  ...
-# Subtest: no real-name fields; invalid alias rejected; unknown fields rejected
-ok 6 - no real-name fields; invalid alias rejected; unknown fields rejected
-  ---
-  duration_ms: 0.377
-  type: 'test'
-  ...
-# Subtest: optional facts separate from teacher interpretation
-ok 7 - optional facts separate from teacher interpretation
-  ---
-  duration_ms: 0.3346
-  type: 'test'
-  ...
-# Subtest: update replaces by id without duplicating and remove shrinks list
-ok 8 - update replaces by id without duplicating and remove shrinks list
-  ---
-  duration_ms: 0.3703
-  type: 'test'
-  ...
-# Subtest: 500 record limit and upsert existing at limit
-ok 9 - 500 record limit and upsert existing at limit
-  ---
-  duration_ms: 14.6314
-  type: 'test'
-  ...
-# Subtest: weekly summary only aggregates observed record counts, no aliases or source prose
-ok 10 - weekly summary only aggregates observed record counts, no aliases or source prose
-  ---
-  duration_ms: 0.5562
-  type: 'test'
-  ...
-# Subtest: weekly empty/out-of-range/unreasonable range never fabricates
-ok 11 - weekly empty/out-of-range/unreasonable range never fabricates
-  ---
-  duration_ms: 0.3268
-  type: 'test'
-  ...
-# Subtest: family draft single alias, only allowed records, no internal notes or code
-ok 12 - family draft single alias, only allowed records, no internal notes or code
-  ---
-  duration_ms: 0.8718
-  type: 'test'
-  ...
-# Subtest: empty support stays absent in family draft
-ok 13 - empty support stays absent in family draft
-  ---
-  duration_ms: 0.1314
-  type: 'test'
-  ...
-# Subtest: backup round-trip exact and malformed/duplicate blocked
-ok 14 - backup round-trip exact and malformed/duplicate blocked
-  ---
-  duration_ms: 0.8191
-  type: 'test'
-  ...
-# Subtest: mapping affects export headings but preserves semantic separation
-ok 15 - mapping affects export headings but preserves semantic separation
-  ---
-  duration_ms: 0.4299
-  type: 'test'
-  ...
-# Subtest: CSV quotes comma quote newline and preserves a UTF-8 BOM
-ok 16 - CSV quotes comma quote newline and preserves a UTF-8 BOM
-  ---
-  duration_ms: 1.3841
-  type: 'test'
-  ...
-# Subtest: CSV formula prefix neutralizes ASCII, leading whitespace, fullwidth and invisible prefix
-ok 17 - CSV formula prefix neutralizes ASCII, leading whitespace, fullwidth and invisible prefix
-  ---
-  duration_ms: 0.457
-  type: 'test'
-  ...
-# Subtest: data text is treated as string, not HTML
-ok 18 - data text is treated as string, not HTML
-  ---
-  duration_ms: 0.1416
-  type: 'test'
-  ...
-1..18
-# tests 18
-# suites 0
-# pass 18
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 136.8164
+v0.3.3: Windows Node 24, reproducible build, 35/35 passed; 0 failures (2026-12-31).
+Windows Python 3.11.9 / Node 24.21.0 — v0.3.2 actual synthetic core tests
+✔ blank state contains zero child records and no persistent store (1.0816ms)
+✔ synthetic dataset is consistently marked demo (10.4302ms)
+✔ date validation handles leap years and impossible calendar date (0.171ms)
+✔ week spans actual calendar boundaries (0.2915ms)
+✔ facts mandatory and teacher review needed (0.5105ms)
+✔ no real-name fields; invalid alias rejected; unknown fields rejected (0.3194ms)
+✔ optional facts separate from teacher interpretation (0.3336ms)
+✔ update replaces by id without duplicating and remove shrinks list (0.2626ms)
+✔ 500 record limit and upsert existing at limit (7.891ms)
+✔ weekly summary only aggregates observed record counts, no aliases or source prose (0.246ms)
+✔ weekly empty/out-of-range/unreasonable range never fabricates (0.1986ms)
+✔ family draft single alias, only allowed records, no internal notes or code (0.1209ms)
+✔ empty support stays absent in family draft (0.0822ms)
+✔ backup round-trip exact and malformed/duplicate blocked (0.6329ms)
+✔ mapping affects export headings but preserves semantic separation (0.3289ms)
+✔ CSV quotes comma quote newline and preserves a UTF-8 BOM (0.25ms)
+✔ CSV formula prefix neutralizes ASCII, leading whitespace, fullwidth and invisible prefix (0.1052ms)
+✔ data text is treated as string, not HTML (0.1898ms)
+✔ date/category/alias filtering narrows the visible rows without changing backup (0.513ms)
+✔ invalid and impossible filter inputs fail without exposing rows (0.1349ms)
+✔ review packet includes only manually selected raw facts, reflection and support in order (0.2181ms)
+✔ review packet does not invent reflection/support when source fields are empty (0.0692ms)
+✔ packet must be explicit, unique, within range and category, and no more than 20 (0.3088ms)
+✔ new internal packet does not widen family disclosure or change the backup schema (0.2471ms)
+✔ individual internal observation drafts retain distinct source record IDs, family and weekly stay ID-free (0.258ms)
+✔ repeated export names gain a session suffix and increasing sequence, preserve extension and no record data (0.4118ms)
+✔ native authenticated encryption round-trip and no clear data or passphrase in envelope (155.1805ms)
+✔ same plaintext and password get independent random salt and IV (148.7739ms)
+✔ wrong passphrase, tampered ciphertext, salt and IV fail authentication (405.3028ms)
+✔ untrusted envelope cannot request expensive KDF, different algorithms or unknown fields (76.5634ms)
+✔ passphrase exactly preserved, weak length limits and malformed Unicode or whitespace rejected (0.5835ms)
+✔ strictly validated data, empty notebook and custom headings round-trip (305.9201ms)
+✔ envelope interoperates with independent Node crypto PBKDF2 and AES-GCM implementation (144.2264ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1307.7592
