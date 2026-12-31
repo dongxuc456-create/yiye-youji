@@ -37,4 +37,17 @@ jobs:
       - name: Local-only browser workflow
         shell: bash
         run: |
-          CHROME_PATH="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" node tests/chromium_offline_test.cjs
+          if command -v google-chrome >/dev/null 2>&1; then
+            CHROME_PATH="$(command -v google-chrome)"
+          else
+            CHROME_PATH="$(python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              print(p.chromium.executable_path)
+          PY
+          )"
+          fi
+          test -x "$CHROME_PATH"
+          "$CHROME_PATH" --version
+          export CHROME_PATH
+          node tests/chromium_offline_test.cjs

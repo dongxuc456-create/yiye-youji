@@ -31,13 +31,22 @@ class CDP {
  close(){try{this.ws.close()}catch{}}
 }
 const argv=["--headless=new","--disable-gpu","--no-first-run","--no-default-browser-check","--disable-background-networking","--disable-component-update","--disable-extensions","--disable-sync","--remote-debugging-address=127.0.0.1","--remote-debugging-port=0","--user-data-dir="+profile,"--window-size=1280,900","about:blank"];
-const proc=spawn(chrome,argv,{windowsHide:true,stdio:"ignore",shell:false});
+const proc=spawn(chrome,argv,{windowsHide:true,stdio:["ignore","ignore","pipe"],shell:false});
+let launchError=null, launchStderr="";
+proc.on("error",e=>{launchError=e});
+proc.stderr.on("data",chunk=>{launchStderr=(launchStderr+String(chunk)).slice(-8192)});
+function checkLaunch(){
+  if(launchError||proc.exitCode!==null||proc.signalCode!==null){
+    const e=Error("Isolated Chromium launch failed: "+(launchError?.message||("exit="+proc.exitCode+" signal="+proc.signalCode))+"\n"+launchStderr);
+    e.fatal=true;throw e;
+  }
+}
 let c, browserSocket;
 const network=[],exceptions=[],dialogs=[],decisions=[];
 const q=JSON.stringify;
 (async()=>{
  try{
-  const port=await until(()=>{const s=fs.readFileSync(path.join(profile,"DevToolsActivePort"),"utf8").split(/\r?\n/);return Number(s[0])||false},"new isolated devtools port",20000);
+  const port=await until(()=>{checkLaunch();const s=fs.readFileSync(path.join(profile,"DevToolsActivePort"),"utf8").split(/\r?\n/);return Number(s[0])||false},"new isolated devtools port",20000);
   const origin="http://127.0.0.1:"+port;
   const meta=await (await fetch(origin+"/json/version")).json();
   console.log("Isolated browser:",meta.Browser,"fresh profile:",path.basename(profile));
@@ -284,6 +293,9 @@ const q=JSON.stringify;
   console.log("PASS: actual local Chrome UI desktop/mobile, no horizontal overflow, create/edit/delete, valid & malformed & declined imports, real TXT/CSV/JSON downloads including distinct same-purpose filenames with unchanged first contents, internal record-ID traceability with family/weekly ID exclusion, review invalidation, print handoff and cleanup, draft scope including selected internal packet and immutable export marker, date/category filters, partial unsaved field protection and cancelled replacement, visible keyboard focus, 320px reflow and named controls in Chromium accessibility tree, native authenticated backup round-trip/wrong password/tamper/verify-only/declined restore/async cancellation/race/no-WebCrypto no-downgrade and exact restoration, custom headings, XSS literal rendering, reload-empty & no storage, 0 HTTP(S)/WS target page requests, 0 uncaught page exceptions.");
   console.log("No native print dialogs or system clipboard accessed; print call intercepted with actual print CSS. Synthetic data only.");
   console.log("SYNTHETIC_TEST_OUTPUT="+out);
+ }catch(e){
+  if(!browserSocket&&launchStderr)console.error("Chromium startup stderr:\n"+launchStderr);
+  throw e;
  }finally{
   if(browserSocket){try{await browserSocket.send("Browser.close")}catch{}browserSocket.close()}
   if(c)c.close();
